@@ -1,3 +1,27 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #FF751F;
+    --primary-dark: #B94700;
+    --secondary-color: #CC3366;
+    --title-color: #292929;
+    --text-color: #404040;
+    --background-body: #FFFFFF;
+    --background-light: #F2F7FC;
+    --background-beige: #FCF5EF;
+    --white: #FFFFFF;
+}
+
 body {
-    background-color: skyblue;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.hero img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
