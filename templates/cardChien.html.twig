@@ -1,0 +1,60 @@
+<article class="card-chien">
+
+    <div class="card-chien-image">
+
+        {% if chien.image %}
+            <img
+                src="{{ asset('images/chiens/' ~ chien.image) }}"
+                alt="Photo de {{ chien.nom }}"
+            >
+        {% else %}
+            <div class="card-image-vide">
+                Photo à venir
+            </div>
+        {% endif %}
+
+        <span class="card-favoris" aria-hidden="true">♡</span>
+
+    </div>
+
+    <div class="card-chien-content">
+
+        <h2>{{ chien.nom }}</h2>
+
+        <div class="card-chien-badges">
+
+            <span>{{ chien.race ?? 'Race inconnue' }}</span>
+
+            <span>{{ chien.sexe ?? 'Sexe inconnu' }}</span>
+
+            {% if chien.dateNaissance %}
+
+                {% set age = chien.dateNaissance.diff(date()) %}
+
+                {% if age.y > 0 %}
+                    <span>{{ age.y }} an{{ age.y > 1 ? 's' : '' }}</span>
+                {% else %}
+                    <span>{{ age.m }} mois</span>
+                {% endif %}
+
+            {% endif %}
+
+        </div>
+
+        <p class="card-chien-refuge">
+            Galya - Refuge animalier
+        </p>
+
+        <div class="card-chien-footer">
+
+            {% if chien.adoptionUrgente %}
+                <span class="badge-sos">SOS</span>
+            {% endif %}
+
+            <span class="card-fleche" aria-hidden="true">›</span>
+
+        </div>
+
+    </div>
+
+</article>

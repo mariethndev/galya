@@ -1,8 +1,31 @@
 {% extends 'base.html.twig' %}
 
-{% block title %} Nos chiens {% endblock %}
+{% block title %}Nos chiens{% endblock %}
+
 {% block body %}
 
-<h1>Découvez nos chiens</h1>
-    
+<section class="section-chiens">
+
+    <h1>Nos chiens <span>à adopter</span></h1>
+
+    <p class="nombre-chiens">
+        {{ chiens|length }} chien{{ chiens|length > 1 ? 's' : '' }}
+    </p>
+
+    <div class="container-chiens">
+
+        {% for chien in chiens %}
+
+            {% include 'cardChien.html.twig' with { chien: chien } %}
+
+        {% else %}
+
+            <p>Aucun chien disponible à l'adoption.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
 {% endblock %}
