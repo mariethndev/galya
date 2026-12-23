@@ -1,0 +1,42 @@
+.error-page {
+    background-color: #fdf6f0;
+    padding: 5rem 1.5rem;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.error-container {
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+}
+
+.error-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 3rem 2rem;
+    border-top: 4px solid #f5761a;
+}
+
+.error-code {
+    display: block;
+    font-size: 4.5rem;
+    font-weight: 800;
+    color: #f5761a;
+    line-height: 1;
+    margin-bottom: 1rem;
+}
+
+.error-card h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.75rem;
+    color: #2c2c2c;
+}
+
+.error-card p {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}

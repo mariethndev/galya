@@ -16,28 +16,51 @@ class ChienRepository extends ServiceEntityRepository
         parent::__construct($registry, Chien::class);
     }
 
-//    /**
-//     * @return Chien[] Returns an array of Chien objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('c')
-//            ->andWhere('c.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('c.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+    /**
+     * Retourne les chiens disponibles et publiés selon les filtres sélectionnés.
+     *
+     * @return Chien[]
+     */
+    public function findByFilters(
+        ?string $sexe = null,
+        ?string $taille = null,
+        bool $urgence = false,
+        bool $compatibleChats = false,
+        bool $compatibleEnfants = false
+    ): array {
+        $qb = $this->createQueryBuilder('c')
+            ->andWhere('c.disponible = :disponible')
+            ->setParameter('disponible', true)
+            ->andWhere('c.publie = :publie')
+            ->setParameter('publie', true)
+            ->orderBy('c.adoptionUrgente', 'DESC')
+            ->addOrderBy('c.dateArrivee', 'DESC');
 
-//    public function findOneBySomeField($value): ?Chien
-//    {
-//        return $this->createQueryBuilder('c')
-//            ->andWhere('c.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+        if ($sexe) {
+            $qb->andWhere('c.sexe = :sexe')
+               ->setParameter('sexe', $sexe);
+        }
+
+        if ($taille) {
+            $qb->andWhere('c.taille = :taille')
+               ->setParameter('taille', $taille);
+        }
+
+        if ($urgence) {
+            $qb->andWhere('c.adoptionUrgente = :urgence')
+               ->setParameter('urgence', true);
+        }
+
+        if ($compatibleChats) {
+            $qb->andWhere('c.compatibleChats = :chats')
+               ->setParameter('chats', true);
+        }
+
+        if ($compatibleEnfants) {
+            $qb->andWhere('c.compatibleEnfants = :enfants')
+               ->setParameter('enfants', true);
+        }
+
+        return $qb->getQuery()->getResult();
+    }
 }

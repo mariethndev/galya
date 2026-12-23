@@ -1,0 +1,134 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion - Galya{% endblock %}
+
+{% block body %}
+<section class="login-section">
+    <div class="login-container">
+
+        {# Partie gauche : photographie #}
+        <div class="login-image">
+            <img src="{{ asset('images/refuge.png') }}"
+                 alt="Refuge animalier Galya">
+
+            <div class="login-image-overlay"></div>
+
+            <div class="login-image-content">
+                <h2>Bienvenue chez Galya</h2>
+                <p>
+                    Ensemble, offrons une seconde chance
+                    aux animaux qui en ont besoin.
+                </p>
+            </div>
+        </div>
+
+        {# Partie droite : formulaire #}
+        <div class="login-content">
+
+            <div class="login-header">
+                <a href="{{ path('app_accueil') }}" aria-label="Retour à l'accueil Galya">
+                    <img src="{{ asset('images/logo-galya.png') }}"
+                         alt="Logo Galya"
+                         class="login-logo">
+                </a>
+
+                <h1>Connexion</h1>
+                <p>Accédez à votre espace personnel</p>
+            </div>
+
+            {# Utilisateur déjà connecté (placé hors du formulaire) #}
+            {% if app.user %}
+                <div class="login-connected" role="status">
+                    Vous êtes déjà connecté en tant que
+                    <strong>{{ app.user.userIdentifier }}</strong>.
+                    <a href="{{ path('app_logout') }}">Se déconnecter</a>
+                </div>
+            {% endif %}
+
+            <form method="post" class="login-form">
+
+                {# Affichage des erreurs de connexion #}
+                {% if error %}
+                    <div class="login-error" role="alert">
+                        {{ error.messageKey|trans(error.messageData, 'security') }}
+                    </div>
+                {% endif %}
+
+                {# Adresse e-mail #}
+                <div class="login-group">
+                    <label for="username">Adresse e-mail</label>
+                    <input
+                        type="email"
+                        value="{{ last_username }}"
+                        name="_username"
+                        id="username"
+                        placeholder="exemple@email.fr"
+                        autocomplete="username"
+                        required
+                        autofocus
+                    >
+                </div>
+
+                {# Mot de passe avec bouton afficher/masquer #}
+                <div class="login-group">
+                    <label for="password">Mot de passe</label>
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            name="_password"
+                            id="password"
+                            placeholder="Votre mot de passe"
+                            autocomplete="current-password"
+                            required
+                        >
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            aria-label="Afficher le mot de passe"
+                            onclick="togglePasswordVisibility(this)"
+                        >
+                            👁
+                        </button>
+                    </div>
+                </div>
+
+                {# Protection CSRF #}
+                <input
+                    type="hidden"
+                    name="_csrf_token"
+                    value="{{ csrf_token('authenticate') }}"
+                >
+
+                {# Bouton de connexion #}
+                <button type="submit" class="login-button">
+                    Se connecter
+                </button>
+
+                {# Lien vers l'inscription #}
+                <p class="auth-footer">
+                    Pas encore de compte ?
+                    <a href="{{ path('app_register') }}">S'inscrire</a>
+                </p>
+
+                <a href="{{ path('app_accueil') }}" class="login-return">
+                    ‹ Retour à l'accueil
+                </a>
+
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<script>
+    function togglePasswordVisibility(button) {
+        const input = document.getElementById('password');
+        const isPassword = input.type === 'password';
+        input.type = isPassword ? 'text' : 'password';
+        button.setAttribute(
+            'aria-label',
+            isPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'
+        );
+    }
+</script>
+{% endblock %}

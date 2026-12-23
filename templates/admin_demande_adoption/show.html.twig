@@ -1,0 +1,587 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Demande n°{{ demande.id }} - Galya{% endblock %}
+
+{# Affichage des réponses Oui / Non #}
+
+{% macro reponse(valeur) %}
+
+    {% if valeur is null %}
+
+        <span class="admin-badge badge-secondary">
+            Non renseigné
+        </span>
+
+    {% elseif valeur %}
+
+        <span class="admin-badge badge-success">
+            Oui
+        </span>
+
+    {% else %}
+
+        <span class="admin-badge badge-secondary">
+            Non
+        </span>
+
+    {% endif %}
+
+{% endmacro %}
+
+{% block body %}
+
+<section class="admin-section">
+
+    <div class="admin-fiche-container">
+
+        {# ==========================
+           Messages de confirmation
+        ========================== #}
+
+        {% for message in app.flashes('success') %}
+
+            <div class="alert alert-success" role="status">
+                ✓ {{ message }}
+            </div>
+
+        {% endfor %}
+
+        {% for message in app.flashes('error') %}
+
+            <div class="alert alert-error" role="alert">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+        {% for message in app.flashes('warning') %}
+
+            <div class="alert alert-warning" role="status">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+        {# ==========================
+           En-tête du dossier
+        ========================== #}
+
+        <div class="admin-fiche-header">
+
+            <div>
+
+                <h1>
+                    Demande <span>n°{{ demande.id }}</span>
+                </h1>
+
+                <p>
+                    Reçue le {{ demande.createdAt|date('d/m/Y') }}
+                    à {{ demande.createdAt|date('H:i') }}
+                </p>
+
+            </div>
+
+            <a href="{{ path('app_admin_demande_adoption') }}"
+               class="btn-retour">
+                ‹ Retour aux demandes
+            </a>
+
+        </div>
+
+        {# ==========================
+           Chien concerné
+        ========================== #}
+
+        <div class="dossier-chien">
+
+            {% if chien.image %}
+
+                <img
+                    src="{{ asset('images/chiens/' ~ chien.image) }}"
+                    alt="Photo de {{ chien.nom }}"
+                    class="dossier-photo"
+                >
+
+            {% endif %}
+
+            <div class="dossier-chien-infos">
+
+                <span class="dossier-label">
+                    Demande d'adoption pour
+                </span>
+
+                <h2>{{ chien.nom }}</h2>
+
+                <p>
+                    {{ chien.race ?? 'Race inconnue' }}
+                    ·
+                    {{ chien.sexe ?? 'Sexe inconnu' }}
+                </p>
+
+                {% if chien.disponible %}
+
+                    <span class="admin-badge badge-success">
+                        Disponible à l'adoption
+                    </span>
+
+                {% else %}
+
+                    <span class="admin-badge badge-danger">
+                        Indisponible
+                    </span>
+
+                {% endif %}
+
+                <a href="{{ path('app_chien_show', {
+                    id: chien.id
+                }) }}" class="dossier-lien-chien">
+                    Consulter la fiche de {{ chien.nom }} ›
+                </a>
+
+            </div>
+
+            {# Statut actuel de la demande #}
+
+            <div class="dossier-statut">
+
+                <p>Statut du dossier</p>
+
+                {% if demande.statut == 'EN_ATTENTE' %}
+
+                    <span class="admin-badge badge-warning">
+                        En attente
+                    </span>
+
+                {% elseif demande.statut == 'EN_COURS' %}
+
+                    <span class="admin-badge badge-info">
+                        En cours d'étude
+                    </span>
+
+                {% elseif demande.statut == 'ACCEPTEE' %}
+
+                    <span class="admin-badge badge-success">
+                        Acceptée
+                    </span>
+
+                {% elseif demande.statut == 'REFUSEE' %}
+
+                    <span class="admin-badge badge-danger">
+                        Refusée
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {# ==========================
+           Informations du demandeur
+        ========================== #}
+
+        <div class="admin-fiche-blocs">
+
+            {# Coordonnées #}
+
+            <section class="admin-fiche-bloc">
+
+                <h2>Informations personnelles</h2>
+
+                <dl class="admin-fiche-infos">
+
+                    <div>
+                        <dt>Nom</dt>
+                        <dd>{{ demande.nom|upper }}</dd>
+                    </div>
+
+                    <div>
+                        <dt>Prénom</dt>
+                        <dd>{{ demande.prenom }}</dd>
+                    </div>
+
+                    <div>
+                        <dt>Adresse e-mail</dt>
+
+                        <dd>
+                            <a href="mailto:{{ demande.email }}"
+                               class="dossier-contact">
+                                {{ demande.email }}
+                            </a>
+                        </dd>
+                    </div>
+
+                    <div>
+                        <dt>Téléphone</dt>
+
+                        <dd>
+                            <a href="tel:{{ demande.telephone|replace({' ': ''}) }}"
+                               class="dossier-contact">
+                                {{ demande.telephone }}
+                            </a>
+                        </dd>
+                    </div>
+
+                    <div>
+                        <dt>Ville</dt>
+                        <dd>{{ demande.ville }}</dd>
+                    </div>
+
+                    <div>
+                        <dt>Code postal</dt>
+                        <dd>{{ demande.codePostal }}</dd>
+                    </div>
+
+                </dl>
+
+            </section>
+
+            {# ==========================
+               Logement
+            ========================== #}
+
+            <section class="admin-fiche-bloc">
+
+                <h2>Logement et environnement</h2>
+
+                <dl class="admin-fiche-infos">
+
+                    <div>
+                        <dt>Type de logement</dt>
+                        <dd>{{ demande.logement }}</dd>
+                    </div>
+
+                    <div>
+                        <dt>Possède un jardin</dt>
+                        <dd>{{ _self.reponse(demande.jardin) }}</dd>
+                    </div>
+
+                    <div>
+                        <dt>Jardin clôturé</dt>
+
+                        <dd>
+
+                            {% if demande.jardin %}
+
+                                {{ _self.reponse(demande.jardinCloture) }}
+
+                            {% else %}
+
+                                <span class="admin-badge badge-secondary">
+                                    Non concerné
+                                </span>
+
+                            {% endif %}
+
+                        </dd>
+                    </div>
+
+                </dl>
+
+                {# Besoins du chien #}
+
+                <div class="admin-fiche-note">
+
+                    <h3>Besoins de {{ chien.nom }}</h3>
+
+                    <dl class="admin-fiche-infos">
+
+                        <div>
+                            <dt>Jardin requis</dt>
+                            <dd>{{ _self.reponse(chien.jardinRequis) }}</dd>
+                        </div>
+
+                        <div>
+                            <dt>Compatible appartement</dt>
+                            <dd>
+                                {{ _self.reponse(chien.compatibleAppartement) }}
+                            </dd>
+                        </div>
+
+                    </dl>
+
+                </div>
+
+            </section>
+
+            {# ==========================
+               Composition du foyer
+            ========================== #}
+
+            <section class="admin-fiche-bloc">
+
+                <h2>Composition du foyer</h2>
+
+                <dl class="admin-fiche-infos">
+
+                    <div>
+                        <dt>Présence d'enfants</dt>
+                        <dd>{{ _self.reponse(demande.enfants) }}</dd>
+                    </div>
+
+                    <div>
+                        <dt>Présence d'autres animaux</dt>
+                        <dd>{{ _self.reponse(demande.autresAnimaux) }}</dd>
+                    </div>
+
+                </dl>
+
+                {% if demande.autresAnimaux %}
+
+                    <div class="admin-fiche-note">
+
+                        <h3>Animaux présents au foyer</h3>
+
+                        <p>
+                            {{ demande.precisionAnimaux|default('Non renseigné')|nl2br }}
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+                <div class="admin-fiche-note">
+
+                    <h3>Compatibilités de {{ chien.nom }}</h3>
+
+                    <dl class="admin-fiche-infos">
+
+                        <div>
+                            <dt>Avec les enfants</dt>
+                            <dd>{{ _self.reponse(chien.compatibleEnfants) }}</dd>
+                        </div>
+
+                        <div>
+                            <dt>Avec les chiens</dt>
+                            <dd>{{ _self.reponse(chien.compatibleChiens) }}</dd>
+                        </div>
+
+                        <div>
+                            <dt>Avec les chats</dt>
+                            <dd>{{ _self.reponse(chien.compatibleChats) }}</dd>
+                        </div>
+
+                    </dl>
+
+                </div>
+
+            </section>
+
+            {# ==========================
+               Disponibilité et expérience
+            ========================== #}
+
+            <section class="admin-fiche-bloc">
+
+                <h2>Disponibilité et expérience</h2>
+
+                <dl class="admin-fiche-infos">
+
+                    <div>
+                        <dt>Temps d'absence quotidien</dt>
+                        <dd>{{ demande.tempsAbsence }}</dd>
+                    </div>
+
+                    <div>
+                        <dt>A déjà eu un chien</dt>
+                        <dd>{{ _self.reponse(demande.experienceChien) }}</dd>
+                    </div>
+
+                </dl>
+
+                <div class="admin-fiche-note">
+
+                    <h3>Comportement de {{ chien.nom }}</h3>
+
+                    <dl class="admin-fiche-infos">
+
+                        <div>
+                            <dt>Supporte la solitude</dt>
+                            <dd>{{ _self.reponse(chien.supporteSolitude) }}</dd>
+                        </div>
+
+                        <div>
+                            <dt>Niveau d'énergie</dt>
+                            <dd>
+                                {{ chien.niveauEnergie ?? 'Non renseigné' }}
+                            </dd>
+                        </div>
+
+                    </dl>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        {# ==========================
+           Motivations du demandeur
+        ========================== #}
+
+        <section class="dossier-bloc">
+
+            <h2>Projet d'adoption</h2>
+
+            <div class="dossier-motivation">
+
+                <p>
+                    {{ demande.motivation|nl2br }}
+                </p>
+
+            </div>
+
+        </section>
+
+        {# Analyse de compatibilité #}
+
+        <section class="dossier-bloc" aria-labelledby="titre-analyse">
+
+            <h2 id="titre-analyse">Analyse de compatibilité</h2>
+
+            <p class="dossier-description">
+                Comparaison des besoins de <strong>{{ chien.nom }}</strong>
+                avec les réponses du demandeur.
+            </p>
+
+            {% set categories = [
+                {style: 'danger', titre: 'Incompatibilités', icone: '✕', messages: analyse.incompatibilites},
+                {style: 'warning', titre: 'Points à vérifier', icone: '⚠', messages: analyse.avertissements},
+                {style: 'success', titre: 'Points favorables', icone: '✓', messages: analyse.pointsPositifs}
+            ] %}
+
+            <div class="analyse-resume">
+                {% for categorie in categories %}
+                    <div class="analyse-compteur compteur-{{ categorie.style }}">
+                        <strong>{{ categorie.messages|length }}</strong>
+                        <span>{{ categorie.titre }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+
+            {% for categorie in categories %}
+                {% if categorie.messages is not empty %}
+                    <div class="analyse-bloc analyse-{{ categorie.style }}">
+                        <h3>
+                            <span aria-hidden="true">{{ categorie.icone }}</span>
+                            {{ categorie.titre }}
+                        </h3>
+                        <ul>
+                            {% for message in categorie.messages %}
+                                <li>{{ message }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+            {% endfor %}
+
+            <div class="analyse-information">
+                <p>Cette analyse est indicative. L’équipe du refuge prend la décision finale
+                    après étude du dossier et échange avec le demandeur.</p>
+            </div>
+
+        </section>
+
+        {# ==========================
+           Gestion du statut
+        ========================== #}
+
+        <section class="dossier-bloc">
+
+            <h2>Traitement de la demande</h2>
+
+            <p class="dossier-description">
+                Après étude du dossier, vous pouvez modifier
+                le statut de cette demande d'adoption.
+            </p>
+
+            <form
+                method="post"
+                action="{{ path('app_admin_demande_statut', {
+                    id: demande.id
+                }) }}"
+                class="dossier-form-statut"
+            >
+
+                {# Protection CSRF #}
+
+                <input
+                    type="hidden"
+                    name="_token"
+                    value="{{ csrf_token('statut_demande_' ~ demande.id) }}"
+                >
+
+                <div class="dossier-champ-statut">
+
+                    <label for="statut">
+                        Statut de la demande
+                    </label>
+
+                    <select id="statut" name="statut" required>
+
+                        {% for valeur, libelle in statuts %}
+
+                            <option
+                                value="{{ valeur }}"
+                                {{ demande.statut == valeur ? 'selected' : '' }}
+                            >
+                                {{ libelle }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <button type="submit"
+                        class="admin-btn-add">
+                    Enregistrer le statut
+                </button>
+
+            </form>
+
+            {% if demande.updatedAt %}
+
+                <p class="dossier-modification">
+                    Dernière modification le
+                    {{ demande.updatedAt|date('d/m/Y') }}
+                    à {{ demande.updatedAt|date('H:i') }}
+                </p>
+
+            {% endif %}
+
+        </section>
+
+        {# ==========================
+           Actions de contact
+        ========================== #}
+
+        <div class="admin-fiche-actions">
+
+            <a href="{{ path('app_admin_demande_adoption') }}"
+               class="btn-retour">
+                ‹ Retour aux demandes
+            </a>
+
+            <div class="dossier-actions-contact">
+
+                <a href="tel:{{ demande.telephone|replace({' ': ''}) }}"
+                   class="admin-btn-view">
+                    Téléphoner
+                </a>
+
+                <a href="mailto:{{ demande.email }}"
+                   class="admin-btn-edit">
+                    Envoyer un e-mail
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

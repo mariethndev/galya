@@ -1,0 +1,325 @@
+    {{ form_start(form, {
+            attr: {
+                class: 'form-chien',
+                id: 'form-chien'
+            }
+        }) 
+    }}
+
+
+    {{ form_errors(form) }}
+
+    {# ==========================
+       Identité de l'animal
+    ========================== #}
+
+    <section class="form-bloc">
+
+        <h2>Identité de l'animal</h2>
+
+        <div class="form-row">
+
+            {{ form_row(form.nom, {
+                label: 'Nom du chien',
+                attr: {
+                    placeholder: 'Ex : Maya'
+                }
+            }) }}
+
+            {{ form_row(form.race, {
+                label: 'Race',
+                attr: {
+                    placeholder: 'Ex : Labrador'
+                }
+            }) }}
+
+            {{ form_row(form.sexe, {
+                label: 'Sexe'
+            }) }}
+
+            {{ form_row(form.dateNaissance, {
+                label: 'Date de naissance'
+            }) }}
+
+            {{ form_row(form.poids, {
+                label: 'Poids (kg)',
+                attr: {
+                    placeholder: 'Ex : 25.5'
+                }
+            }) }}
+
+            {{ form_row(form.taille, {
+                label: 'Taille'
+            }) }}
+
+            {{ form_row(form.couleur, {
+                label: 'Couleur',
+                attr: {
+                    placeholder: 'Ex : Noir et blanc'
+                }
+            }) }}
+
+            {{ form_row(form.numeroIdentification, {
+                label: "Numéro d'identification",
+                attr: {
+                    placeholder: "Numéro de puce électronique"
+                }
+            }) }}
+
+        </div>
+
+    </section>
+
+    {# ==========================
+       Photographie et présentation
+    ========================== #}
+
+    <section class="form-bloc">
+
+        <h2>Photographie et présentation</h2>
+
+        <div class="form-column">
+
+            {# Affichage de la photo lors de la modification #}
+
+            {% if chien.image %}
+
+                <div class="form-photo-actuelle">
+
+                    <p>Photographie actuelle</p>
+
+                    <img
+                        src="{{ asset('images/chiens/' ~ chien.image) }}"
+                        alt="Photo de {{ chien.nom }}"
+                    >
+
+                </div>
+
+            {% endif %}
+
+            {# Sélection de la photographie #}
+
+            {{ form_row(form.image, {
+                label: "Photographie de l'animal"
+            }) }}
+
+            {# Description #}
+
+            {{ form_row(form.description, {
+                label: 'Description',
+                attr: {
+                    placeholder: "Présentez l'animal et son histoire...",
+                    rows: 5
+                }
+            }) }}
+
+        </div>
+
+    </section>
+
+    {# ==========================
+       Santé de l'animal
+    ========================== #}
+
+    <section class="form-bloc">
+
+        <h2>Santé de l'animal</h2>
+
+        <div class="form-row">
+
+            {{ form_row(form.vaccinsAJour, {
+                label: 'Vaccins à jour'
+            }) }}
+
+            {{ form_row(form.sterilise, {
+                label: 'Stérilisé'
+            }) }}
+
+            {{ form_row(form.identifie, {
+                label: 'Identifié'
+            }) }}
+
+            {{ form_row(form.handicape, {
+                label: 'En situation de handicap'
+            }) }}
+
+            {{ form_row(form.traitementEnCours, {
+                label: 'Traitement en cours'
+            }) }}
+
+        </div>
+
+        <div class="form-column">
+
+            {{ form_row(form.informationsMedicales, {
+                label: 'Informations médicales',
+                attr: {
+                    placeholder: "Antécédents, traitements, allergies...",
+                    rows: 5
+                }
+            }) }}
+
+        </div>
+
+    </section>
+
+    {# ==========================
+       Caractère et comportement
+    ========================== #}
+
+    <section class="form-bloc">
+
+        <h2>Caractère et comportement</h2>
+
+        <div class="form-column">
+
+            {{ form_row(form.caractere, {
+                label: 'Caractère',
+                attr: {
+                    placeholder: 'Joueur, affectueux, calme...',
+                    rows: 4
+                }
+            }) }}
+
+        </div>
+
+        <div class="form-row">
+
+            {{ form_row(form.niveauEnergie, {
+                label: "Niveau d'énergie"
+            }) }}
+
+            {{ form_row(form.propre, {
+                label: 'Propreté acquise'
+            }) }}
+
+            {{ form_row(form.supporteSolitude, {
+                label: 'Supporte la solitude'
+            }) }}
+
+        </div>
+
+    </section>
+
+    {# ==========================
+       Compatibilités
+    ========================== #}
+
+    <section class="form-bloc">
+
+        <h2>Compatibilités</h2>
+
+        <div class="form-row">
+
+            {{ form_row(form.compatibleChiens, {
+                label: 'Compatible avec les chiens'
+            }) }}
+
+            {{ form_row(form.compatibleChats, {
+                label: 'Compatible avec les chats'
+            }) }}
+
+            {{ form_row(form.compatibleEnfants, {
+                label: 'Compatible avec les enfants'
+            }) }}
+
+        </div>
+
+    </section>
+
+    {# ==========================
+       Conditions de vie
+    ========================== #}
+
+    <section class="form-bloc">
+
+        <h2>Conditions de vie</h2>
+
+        <div class="form-row">
+
+            {{ form_row(form.jardinRequis, {
+                label: 'Jardin requis'
+            }) }}
+
+            {{ form_row(form.compatibleAppartement, {
+                label: 'Compatible avec un appartement'
+            }) }}
+
+        </div>
+
+    </section>
+
+    {# ==========================
+       Conditions d'adoption
+    ========================== #}
+
+    <section class="form-bloc">
+
+        <h2>Conditions d'adoption</h2>
+
+        <div class="form-row">
+
+            {{ form_row(form.fraisAdoption, {
+                label: "Frais d'adoption (€)",
+                attr: {
+                    placeholder: 'Ex : 250',
+                    min: 0
+                }
+            }) }}
+
+            {{ form_row(form.dateArrivee, {
+                label: "Date d'arrivée au refuge"
+            }) }}
+
+            {{ form_row(form.dateAdoption, {
+                label: "Date d'adoption"
+            }) }}
+
+        </div>
+
+    </section>
+
+    {# ==========================
+       Disponibilité et publication
+    ========================== #}
+
+    <section class="form-bloc">
+
+        <h2>Disponibilité et publication</h2>
+
+        <div class="form-checkboxes">
+
+            {{ form_row(form.disponible, {
+                label: "Disponible à l'adoption"
+            }) }}
+
+            {{ form_row(form.adoptionUrgente, {
+                label: 'Adoption urgente'
+            }) }}
+
+            {{ form_row(form.publie, {
+                label: 'Publier sur le site'
+            }) }}
+
+        </div>
+
+    </section>
+
+    {# ==========================
+       Boutons du formulaire
+    ========================== #}
+
+    <div class="form-actions">
+
+        <a href="{{ path('app_chien_index') }}"
+           class="btn-annuler">
+            Annuler
+        </a>
+
+        <button type="submit" class="btn-enregistrer">
+            {{ button_label|default('Enregistrer') }}
+        </button>
+
+    </div>
+
+{{ form_end(form) }}

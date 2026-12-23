@@ -1,0 +1,134 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Fiche de {{ chien.nom }} - Administration Galya{% endblock %}
+
+{% macro statut(valeur) %}
+    <span class="admin-badge {{ valeur ? 'badge-success' : 'badge-secondary' }}">
+        {{ valeur is null ? 'Inconnu' : (valeur ? 'Oui' : 'Non') }}
+    </span>
+{% endmacro %}
+
+{% block body %}
+<section class="admin-fiche-section">
+    <div class="admin-fiche-container">
+        <div class="admin-fiche-header">
+            <div>
+                <h1>Fiche de <span>{{ chien.nom }}</span></h1>
+                <p>Consultez les informations de l’animal.</p>
+            </div>
+            <a class="btn-retour" href="{{ path('app_chien_index') }}">‹ Retour à la liste</a>
+        </div>
+
+        <div class="admin-fiche-presentation">
+            <div class="admin-fiche-photo">
+                {% if chien.image %}
+                    <img src="{{ asset('images/chiens/' ~ chien.image) }}" alt="Photo de {{ chien.nom }}">
+                {% else %}
+                    <div class="admin-fiche-no-photo">Aucune photographie disponible</div>
+                {% endif %}
+            </div>
+            <div class="admin-fiche-intro">
+                <span class="admin-fiche-reference">Fiche n° {{ chien.id }}</span>
+                <h2>{{ chien.nom }}</h2>
+                <p class="admin-fiche-race">{{ chien.race|default('Race non renseignée') }}</p>
+                <div class="admin-fiche-badges">
+                    <span class="admin-badge {{ chien.disponible ? 'badge-success' : 'badge-danger' }}">
+                        {{ chien.disponible ? 'Disponible à l’adoption' : 'Indisponible' }}
+                    </span>
+                    <span class="admin-badge {{ chien.publie ? 'badge-success' : 'badge-secondary' }}">
+                        {{ chien.publie ? 'Publié' : 'Brouillon' }}
+                    </span>
+                    {% if chien.adoptionUrgente %}
+                        <span class="admin-badge badge-warning">SOS – Adoption urgente</span>
+                    {% endif %}
+                </div>
+                <div class="admin-fiche-description">
+                    <h3>Son histoire</h3>
+                    <p>{{ chien.description|default('Aucune description renseignée.')|nl2br }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-fiche-blocs">
+            <section class="admin-fiche-bloc">
+                <h2>Identité de l’animal</h2>
+                <dl class="admin-fiche-infos">
+                    <div><dt>Nom</dt><dd>{{ chien.nom|default('—') }}</dd></div>
+                    <div><dt>Race</dt><dd>{{ chien.race|default('—') }}</dd></div>
+                    <div><dt>Sexe</dt><dd>{{ chien.sexe|default('—') }}</dd></div>
+                    <div><dt>Date de naissance</dt><dd>{{ chien.dateNaissance ? chien.dateNaissance|date('d/m/Y') : '—' }}</dd></div>
+                    <div><dt>Poids</dt><dd>{{ chien.poids is not null ? chien.poids ~ ' kg' : '—' }}</dd></div>
+                    <div><dt>Taille</dt><dd>{{ chien.taille|default('—') }}</dd></div>
+                    <div><dt>Couleur</dt><dd>{{ chien.couleur|default('—') }}</dd></div>
+                    <div><dt>Numéro d’identification</dt><dd>{{ chien.numeroIdentification|default('—') }}</dd></div>
+                </dl>
+            </section>
+
+            <section class="admin-fiche-bloc">
+                <h2>Santé de l’animal</h2>
+                <dl class="admin-fiche-infos">
+                    <div><dt>Vaccins à jour</dt><dd>{{ _self.statut(chien.vaccinsAJour) }}</dd></div>
+                    <div><dt>Stérilisé</dt><dd>{{ _self.statut(chien.sterilise) }}</dd></div>
+                    <div><dt>Identifié</dt><dd>{{ _self.statut(chien.identifie) }}</dd></div>
+                    <div><dt>En situation de handicap</dt><dd>{{ _self.statut(chien.handicape) }}</dd></div>
+                    <div><dt>Traitement en cours</dt><dd>{{ _self.statut(chien.traitementEnCours) }}</dd></div>
+                </dl>
+                <div class="admin-fiche-note">
+                    <h3>Informations médicales</h3>
+                    <p>{{ chien.informationsMedicales|default('Aucune précision.')|nl2br }}</p>
+                </div>
+            </section>
+
+            <section class="admin-fiche-bloc">
+                <h2>Caractère et comportement</h2>
+                <dl class="admin-fiche-infos">
+                    <div><dt>Niveau d’énergie</dt><dd>{{ chien.niveauEnergie|default('—') }}</dd></div>
+                    <div><dt>Propreté acquise</dt><dd>{{ _self.statut(chien.propre) }}</dd></div>
+                    <div><dt>Supporte la solitude</dt><dd>{{ _self.statut(chien.supporteSolitude) }}</dd></div>
+                </dl>
+                <div class="admin-fiche-note">
+                    <h3>Caractère</h3>
+                    <p>{{ chien.caractere|default('Aucune précision.')|nl2br }}</p>
+                </div>
+            </section>
+
+            <section class="admin-fiche-bloc">
+                <h2>Compatibilités et conditions de vie</h2>
+                <dl class="admin-fiche-infos">
+                    <div><dt>Compatible avec les chiens</dt><dd>{{ _self.statut(chien.compatibleChiens) }}</dd></div>
+                    <div><dt>Compatible avec les chats</dt><dd>{{ _self.statut(chien.compatibleChats) }}</dd></div>
+                    <div><dt>Compatible avec les enfants</dt><dd>{{ _self.statut(chien.compatibleEnfants) }}</dd></div>
+                    <div><dt>Jardin requis</dt><dd>{{ _self.statut(chien.jardinRequis) }}</dd></div>
+                    <div><dt>Compatible avec un appartement</dt><dd>{{ _self.statut(chien.compatibleAppartement) }}</dd></div>
+                </dl>
+            </section>
+
+            <section class="admin-fiche-bloc">
+                <h2>Conditions d’adoption</h2>
+                <dl class="admin-fiche-infos">
+                    <div><dt>Frais d’adoption</dt><dd>{{ chien.fraisAdoption is not null ? chien.fraisAdoption ~ ' €' : '—' }}</dd></div>
+                    <div><dt>Date d’arrivée au refuge</dt><dd>{{ chien.dateArrivee ? chien.dateArrivee|date('d/m/Y') : '—' }}</dd></div>
+                    <div><dt>Date d’adoption</dt><dd>{{ chien.dateAdoption ? chien.dateAdoption|date('d/m/Y') : '—' }}</dd></div>
+                    <div><dt>Disponible à l’adoption</dt><dd>{{ _self.statut(chien.disponible) }}</dd></div>
+                    <div><dt>Adoption urgente</dt><dd>{{ _self.statut(chien.adoptionUrgente) }}</dd></div>
+                </dl>
+            </section>
+
+            <section class="admin-fiche-bloc">
+                <h2>Informations administratives</h2>
+                <dl class="admin-fiche-infos">
+                    <div><dt>Identifiant</dt><dd>{{ chien.id|default('—') }}</dd></div>
+                    <div><dt>Publication sur le site</dt><dd>{{ _self.statut(chien.publie) }}</dd></div>
+                    <div><dt>Création de la fiche</dt><dd>{{ chien.createdAt ? chien.createdAt|date('d/m/Y à H:i') : '—' }}</dd></div>
+                    <div><dt>Dernière modification</dt><dd>{{ chien.updatedAt ? chien.updatedAt|date('d/m/Y à H:i') : '—' }}</dd></div>
+                </dl>
+            </section>
+
+        </div>
+        <div class="admin-fiche-actions">
+            {{ include('chien/_delete_form.html.twig', { chien: chien }) }}
+            <a class="admin-fiche-btn-edit" href="{{ path('app_chien_edit', { id: chien.id }) }}">Modifier la fiche</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

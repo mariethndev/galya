@@ -1,20 +1,148 @@
-nav {
-    padding: 20px;
-    background-color: var(--primary-color);
-}
-
-nav ul {
+.navbar {
+    background-color: #f5761a;
+    padding: 0.75rem 2.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     display: flex;
-    flex-direction: row;
-    justify-content: center;
-    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    position: relative;
+    z-index: 100;
 }
 
-nav ul li {
-    list-style-type: none;
-}
-
-nav ul li a {
+/* Logo à gauche */
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
     text-decoration: none;
-    color: black;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.nav-brand img {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #fff;
+    padding: 2px;
+}
+
+/* Liens au centre */
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-links li {
+    position: relative;
+}
+
+.nav-links a,
+.dropdown-button {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.98rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.4rem 0.25rem;
+    font-family: inherit;
+    transition: opacity 0.2s ease;
+}
+
+.nav-links a:hover,
+.dropdown-button:hover {
+    opacity: 0.8;
+}
+
+/* Menu déroulant */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #fff;
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0.5rem 0;
+    min-width: 190px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    z-index: 200;
+}
+
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 0.65rem 1.1rem;
+    color: #2c2c2c;
+    font-weight: 500;
+    opacity: 1;
+}
+
+.dropdown-menu li a:hover {
+    background-color: #fdf6f0;
+    color: #f5761a;
+}
+
+/* Bouton Connexion / Déconnexion à droite */
+.nav-actions {
+    flex-shrink: 0;
+}
+
+.btn-login,
+.btn-logout {
+    display: inline-block;
+    padding: 0.55rem 1.3rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-login {
+    background-color: #fff;
+    color: #f5761a;
+}
+
+.btn-login:hover {
+    background-color: #fdf6f0;
+}
+
+.btn-logout {
+    background-color: #2c2c2c;
+    color: #fff;
+}
+
+.btn-logout:hover {
+    background-color: #1a1a1a;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.25rem;
+    }
 }

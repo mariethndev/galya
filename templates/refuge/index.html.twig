@@ -1,0 +1,69 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Le refuge & Contact - Galya{% endblock %}
+
+{% block body %}
+<section class="refuge-page">
+    <div class="refuge-container">
+
+        {# En-tête #}
+        <header class="refuge-header">
+            <h1>Le refuge <span class="text-accent">Galya</span></h1>
+            <p class="refuge-lead">
+                Situé à Commercy, notre refuge accueille, soigne et accompagne
+                les chiens abandonnés jusqu'à leur rencontre avec une famille aimante.
+            </p>
+        </header>
+
+        {# Présentation + image #}
+        <section class="refuge-story">
+            <div class="refuge-story-image">
+                <img src="{{ asset('images/refuge.png') }}" alt="Refuge animalier Galya à Commercy">
+            </div>
+            <div class="refuge-story-content">
+                <h2>Notre mission</h2>
+                <p>
+                    Chaque chien qui franchit nos portes bénéficie d'un suivi vétérinaire complet,
+                    de promenades quotidiennes et de beaucoup d'attention de la part de notre équipe
+                    et de nos bénévoles.
+                </p>
+                <p>
+                    Nous prenons le temps de connaître le caractère de chacun afin de garantir
+                    des adoptions réfléchies, durables et adaptées à chaque foyer.
+                </p>
+            </div>
+        </section>
+
+        {# Infos pratiques #}
+        <section class="refuge-infos">
+            <article class="info-card">
+                <h2>Horaires d'ouverture</h2>
+                <ul>
+                    <li><strong>Lundi – Vendredi :</strong> 13h30 – 17h30</li>
+                    <li><strong>Samedi :</strong> 10h00 – 12h00 / 13h30 – 17h00</li>
+                    <li><strong>Dimanche :</strong> Fermé (visites sur rendez-vous)</li>
+                </ul>
+            </article>
+
+            <article class="info-card">
+                <h2>Nous trouver</h2>
+                <ul>
+                    <li><strong>Adresse :</strong> Refuge animalier Galya, Commercy, France</li>
+                    <li><strong>Téléphone :</strong> 03 00 00 00 00</li>
+                    <li><strong>E-mail :</strong> contact@galya.example</li>
+                </ul>
+            </article>
+        </section>
+
+        {# Appel à l'action #}
+        <div class="refuge-cta">
+            <p>Envie de rencontrer nos pensionnaires ?</p>
+            <div class="cta-buttons">
+                <a href="{{ path('app_adoption') }}" class="btn-secondary">Conditions d'adoption</a>
+                <a href="{{ path('app_chiens') }}" class="btn-primary">Voir nos chiens ›</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

@@ -1,8 +1,43 @@
+<footer class="footer">
 
-{% block body %}
+    <div class="footer-container">
 
-<footer>
-    Tous droits réservés.
+        <div class="footer-presentation">
+            <img src="{{ asset('images/logo.png') }}" alt="Galya">
+
+            <p>
+                Offrons une seconde chance aux animaux
+                et trouvons-leur une famille pour la vie.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Navigation</h3>
+
+            <ul>
+                <li><a href="{{ path('app_accueil') }}">Accueil</a></li>
+                <li><a href="{{ path('app_chiens') }}">Nos chiens</a></li>
+                <li><a href="{{ path('app_adoption') }}">Adoption</a></li>
+                <li><a href="{{ path('app_refuge') }}">Le refuge</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-contact">
+            <h3>Notre refuge</h3>
+
+            <p>Refuge animalier Galya</p>
+            <p>Commercy, France</p>
+            <p>contact@galya.example</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© {{ "now"|date("Y") }} Galya. Tous droits réservés.</p>
+        <div class="footer-legal">
+            <a href="{{ path('app_mentions_legales') }}">Mentions légales</a>
+            <a href="{{ path('app_confidentialite') }}">Politique de confidentialité</a>
+        </div>
+    </div>
+
 </footer>
-
-{% endblock %}

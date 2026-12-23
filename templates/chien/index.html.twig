@@ -1,0 +1,273 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration des chiens - Galya{% endblock %}
+
+{% block body %}
+
+<section class="admin-section">
+
+    <div class="admin-container">
+
+        {# ==========================
+           Messages de succès
+        ========================== #}
+
+        {% for message in app.flashes('success') %}
+
+            <div class="alert alert-success" role="status">
+                ✓ {{ message }}
+            </div>
+
+        {% endfor %}
+
+        {# ==========================
+           Messages d'erreur
+        ========================== #}
+
+        {% for message in app.flashes('error') %}
+
+            <div class="alert alert-error" role="alert">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+        {# ==========================
+           En-tête de l'administration
+        ========================== #}
+
+        <div class="admin-header">
+
+            <div>
+
+                <h1>Gestion des <span>chiens</span></h1>
+
+                <p>
+                    {{ chiens|length }} chien{{ chiens|length > 1 ? 's' : '' }}
+                    enregistré{{ chiens|length > 1 ? 's' : '' }}
+                </p>
+
+            </div>
+
+            <a href="{{ path('app_chien_new') }}"
+               class="admin-btn-add">
+                + Ajouter un chien
+            </a>
+
+        </div>
+
+        {# ==========================
+           Tableau des chiens
+        ========================== #}
+
+        <div class="admin-table-container">
+
+            <table class="admin-table" aria-label="Liste des chiens enregistrés">
+
+                <thead>
+
+                    <tr>
+                        <th scope="col">Photo</th>
+                        <th scope="col">Nom</th>
+                        <th scope="col">Race</th>
+                        <th scope="col">Sexe</th>
+                        <th scope="col">Disponibilité</th>
+                        <th scope="col">Publication</th>
+                        <th scope="col">Urgence</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for chien in chiens %}
+
+                        <tr>
+
+                            {# ==========================
+                               Photographie du chien
+                            ========================== #}
+
+                            <td>
+
+                                {% if chien.image %}
+
+                                    <img
+                                        src="{{ asset('images/chiens/' ~ chien.image) }}"
+                                        alt="Photo de {{ chien.nom }}"
+                                        class="admin-photo"
+                                        width="60"
+                                        height="60"
+                                        loading="lazy"
+                                    >
+
+                                {% else %}
+
+                                    <span>Sans photo</span>
+
+                                {% endif %}
+
+                            </td>
+
+                            {# ==========================
+                               Nom du chien
+                            ========================== #}
+
+                            <td class="admin-nom">
+                                {{ chien.nom }}
+                            </td>
+
+                            {# ==========================
+                               Race du chien
+                            ========================== #}
+
+                            <td>
+                                {{ chien.race ?? 'Non renseignée' }}
+                            </td>
+
+                            {# ==========================
+                               Sexe du chien
+                            ========================== #}
+
+                            <td>
+                                {{ chien.sexe ?? 'Non renseigné' }}
+                            </td>
+
+                            {# ==========================
+                               Disponibilité à l'adoption
+                            ========================== #}
+
+                            <td>
+
+                                {% if chien.disponible %}
+
+                                    <span class="admin-badge badge-success">
+                                        Disponible
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="admin-badge badge-danger">
+                                        Indisponible
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            {# ==========================
+                               Statut de publication
+                            ========================== #}
+
+                            <td>
+
+                                {% if chien.publie %}
+
+                                    <span class="admin-badge badge-success">
+                                        Publié
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="admin-badge badge-secondary">
+                                        Brouillon
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            {# ==========================
+                               Adoption urgente
+                            ========================== #}
+
+                            <td>
+
+                                {% if chien.adoptionUrgente %}
+
+                                    <span class="admin-badge badge-warning">
+                                        SOS
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="admin-badge badge-secondary">
+                                        Non
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            {# ==========================
+                               Actions administrateur
+                            ========================== #}
+
+                            <td>
+
+                                <div class="admin-actions">
+
+                                    {# Consulter la fiche #}
+
+                                    <a
+                                        href="{{ path('app_chien_show', {
+                                            id: chien.id
+                                        }) }}"
+                                        class="admin-btn-view"
+                                        aria-label="Voir la fiche de {{ chien.nom }}"
+                                    >
+                                        Voir
+                                    </a>
+
+                                    {# Modifier la fiche #}
+
+                                    <a
+                                        href="{{ path('app_chien_edit', {
+                                            id: chien.id
+                                        }) }}"
+                                        class="admin-btn-edit"
+                                        aria-label="Modifier la fiche de {{ chien.nom }}"
+                                    >
+                                        Modifier
+                                    </a>
+
+                                    {# Supprimer la fiche avec confirmation #}
+
+                                    {{ include('chien/_delete_form.html.twig', {
+                                        chien: chien
+                                    }) }}
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% else %}
+
+                        {# ==========================
+                           Aucun chien enregistré
+                        ========================== #}
+
+                        <tr>
+
+                            <td colspan="8" class="admin-empty">
+                                Aucun chien enregistré.
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

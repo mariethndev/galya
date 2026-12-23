@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mentions légales - Galya{% endblock %}
+
+{% block body %}
+<section class="legal-page">
+    <div class="legal-container">
+
+        <header class="legal-header">
+            <p class="legal-breadcrumb">
+                <a href="{{ path('app_accueil') }}">Accueil</a> › Mentions légales
+            </p>
+            <h1>Mentions <span class="text-accent">légales</span></h1>
+        </header>
+
+        <div class="legal-card">
+            <section class="legal-section">
+                <h2>1. Éditeur du site</h2>
+                <p>
+                    Le site <strong>Galya</strong> est édité par le Refuge animalier Galya.<br>
+                    <strong>Adresse :</strong> Commercy, France<br>
+                    <strong>E-mail :</strong> contact@galya.example<br>
+                    <strong>Téléphone :</strong> 03 00 00 00 00
+                </p>
+            </section>
+
+            <section class="legal-section">
+                <h2>2. Hébergement</h2>
+                <p>
+                    Ce site est actuellement hébergé en environnement local à des fins de développement et de démonstration.
+                </p>
+            </section>
+
+            <section class="legal-section">
+                <h2>3. Propriété intellectuelle</h2>
+                <p>
+                    L'ensemble des contenus présents sur ce site (textes, photographies, logo, graphismes)
+                    est la propriété exclusive du refuge Galya ou fait l'objet d'une autorisation d'utilisation.
+                    Toute reproduction ou représentation sans accord préalable est interdite.
+                </p>
+            </section>
+
+            <section class="legal-section">
+                <h2>4. Responsabilité</h2>
+                <p>
+                    Le refuge Galya s'efforce de tenir à jour les informations concernant les animaux proposés à l'adoption.
+                    Toutefois, la disponibilité d'un animal est susceptible d'évoluer à tout moment et ne peut être confirmée qu'après contact avec l'équipe.
+                </p>
+            </section>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

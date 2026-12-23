@@ -1,21 +1,57 @@
 <nav class="navbar">
-    <ul>
+
+    {# Logo / Retour accueil à gauche #}
+    <a href="{{ path('app_accueil') }}" class="nav-brand">
+        <img src="{{ asset('images/logo.png') }}" alt="Logo Galya">
+        <span>Galya</span>
+    </a>
+
+    {# Liens de navigation au centre #}
+    <ul class="nav-links">
+
         <li>
-            <a href="{{ path('app_accueil') }}">
-                Accueil
-            </a>
+            <a href="{{ path('app_accueil') }}">Accueil</a>
+        </li>
+
+        <li class="dropdown">
+            <button type="button" class="dropdown-button">
+                Nos animaux ▾
+            </button>
+
+            <ul class="dropdown-menu">
+                <li>
+                    <a href="{{ path('app_animal') }}">Tous nos animaux</a>
+                </li>
+                <li>
+                    <a href="{{ path('app_chiens') }}">Nos chiens</a>
+                </li>
+            </ul>
         </li>
 
         <li>
-            <a href="{{ path('app_animal') }}">
-                Nos animaux
-            </a>
+            <a href="{{ path('app_adoption') }}">Adoption</a>
         </li>
 
         <li>
-            <a href="{{ path('app_chiens') }}">
-                Nos chiens
-            </a>
+            <a href="{{ path('app_refuge') }}">Le refuge</a>
         </li>
+        <li>
+            <a href="{{ path('app_favoris') }}" class="nav-link-favoris">Mes favoris</a>
+        </li>
+
     </ul>
+
+    {# Bouton d'authentification à droite #}
+    <div class="nav-actions">
+        {% if app.user %}
+            <a href="{{ path('app_logout') }}" class="btn-logout">
+                Déconnexion
+            </a>
+        {% else %}
+            <a href="{{ path('app_login') }}" class="btn-login">
+                Connexion
+            </a>
+        {% endif %}
+    </div>
+
 </nav>

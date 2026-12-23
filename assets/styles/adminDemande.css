@@ -1,0 +1,665 @@
+/* ADMINISTRATION DES DEMANDES D’ADOPTION — à charger après admin.css */
+/* Compteurs du tableau de bord */
+.demandes-statistiques {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 45px;
+}
+
+.demande-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: calc((100% - 60px) / 4);
+    min-width: 0;
+    padding: 25px;
+    background-color: var(--white);
+    border: 1px solid #eee;
+    border-top: 4px solid var(--stat-accent, transparent);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.05);
+    transition: transform .25s, box-shadow .25s;
+}
+
+.demande-stat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,.09);
+}
+
+.demande-stat-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.demande-stat-header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--title-color);
+}
+
+.stat-indicateur {
+    display: block;
+    width: 11px;
+    height: 11px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--stat-accent);
+}
+
+.stat-nombre {
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--stat-texte);
+}
+
+.demande-stat p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #626262;
+}
+
+/* Couleurs des quatre statuts */
+.stat-attente {
+    --stat-accent: #F97316;
+    --stat-texte: #C2410C;
+}
+
+.stat-encours {
+    --stat-accent: #2563EB;
+    --stat-texte: #1D4ED8;
+}
+
+.stat-acceptee {
+    --stat-accent: #16A34A;
+    --stat-texte: #15803D;
+}
+
+.stat-refusee {
+    --stat-accent: #DC2626;
+    --stat-texte: #B91C1C;
+}
+
+.admin-badge.badge-info {
+    background-color: #DBEAFE;
+    color: #1E40AF;
+}
+
+/* Liste des demandes */
+.demandes-table-header {
+    margin-bottom: 25px;
+}
+
+.demandes-table-header h2 {
+    margin: 0 0 10px;
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--title-color);
+}
+
+.demandes-table-header p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+.demandes-table {
+    min-width: 1100px;
+}
+
+.admin-table.demandes-table tbody td:first-child > .demande-reference {
+    display: inline-flex;
+    width: auto;
+    height: auto;
+    min-width: 42px;
+    padding: 7px 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #475569;
+}
+
+/* Chien et photographie */
+.demande-chien {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.demande-chien-infos,
+.demande-contact,
+.demande-localisation,
+.demande-date {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.demande-chien-infos strong {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--title-color);
+}
+
+.demande-chien-infos span,
+.demande-localisation span,
+.demande-date span {
+    font-size: 13px;
+    line-height: 1.4;
+    color: #626262;
+}
+
+.demande-photo-vide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    padding: 5px;
+    background-color: #F3F4F6;
+    color: #4B5563;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Coordonnées et date de réception */
+.demande-contact {
+    align-items: flex-start;
+}
+
+.demande-contact strong {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--title-color);
+}
+
+.demande-contact a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--primary-dark);
+    text-decoration: none;
+    transition: color .25s;
+}
+
+.demande-contact a:hover {
+    color: var(--title-color);
+    text-decoration: underline;
+}
+
+.demande-localisation strong,
+.demande-date strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--title-color);
+}
+
+/* CONSULTATION D’UNE DEMANDE */
+/* Présentation du chien */
+.dossier-chien {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 30px;
+    background-color: var(--white);
+    border: 1px solid #eee;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.05);
+}
+
+.dossier-photo {
+    width: 150px;
+    height: 150px;
+    flex-shrink: 0;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 18px;
+}
+
+.dossier-chien-infos {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.dossier-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #626262;
+}
+
+.dossier-chien-infos h2 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--title-color);
+}
+
+.dossier-chien-infos p {
+    margin: 0;
+    font-size: 16px;
+    color: var(--text-color);
+}
+
+.dossier-lien-chien,
+.dossier-contact {
+    color: var(--primary-dark);
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.dossier-lien-chien {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.dossier-lien-chien:hover,
+.dossier-contact:hover {
+    text-decoration: underline;
+}
+
+/* Statut actuel */
+.dossier-statut {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 30px;
+    background-color: var(--background-beige);
+    border-radius: 14px;
+}
+
+.dossier-statut p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.dossier-statut .admin-badge {
+    padding: 10px 18px;
+    font-size: 15px;
+}
+
+/* Projet d’adoption et traitement du dossier */
+.dossier-bloc {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    padding: 30px;
+    background-color: var(--white);
+    border: 1px solid #eee;
+    border-top: 4px solid var(--primary-color);
+    border-radius: 18px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.05);
+}
+
+.dossier-bloc h2 {
+    margin: 0;
+    padding-bottom: 18px;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--title-color);
+    border-bottom: 1px solid #eee;
+}
+
+.dossier-description {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.dossier-motivation {
+    padding: 25px;
+    background-color: var(--background-beige);
+    border-left: 4px solid var(--primary-color);
+    border-radius: 10px;
+}
+
+.dossier-motivation p {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 16px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* Modification du statut */
+.dossier-form-statut {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.dossier-champ-statut {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1 1 240px;
+    min-width: 0;
+}
+
+.dossier-champ-statut label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--title-color);
+}
+
+.dossier-champ-statut select {
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 16px;
+    background-color: var(--white);
+    color: var(--title-color);
+    border: 1px solid #888;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.dossier-form-statut .admin-btn-add {
+    min-height: 52px;
+}
+
+.dossier-modification {
+    margin: 0;
+    font-size: 13px;
+    font-style: italic;
+    color: #626262;
+}
+
+/* Actions de contact */
+.dossier-actions-contact {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.dossier-actions-contact a {
+    min-height: 48px;
+    padding: 14px 22px;
+}
+
+/* Navigation au clavier */
+.demande-contact a:focus-visible,
+.dossier-contact:focus-visible,
+.dossier-lien-chien:focus-visible,
+.dossier-champ-statut select:focus-visible,
+.dossier-actions-contact a:focus-visible,
+.dossier-form-statut button:focus-visible {
+    outline: 3px solid var(--primary-dark);
+    outline-offset: 4px;
+}
+
+/* Tablettes */
+@media screen and (max-width: 1000px) {
+    .demandes-statistiques {
+        margin-bottom: 35px;
+    }
+
+    .demande-stat {
+        width: calc((100% - 20px) / 2);
+    }
+
+    .stat-nombre {
+        font-size: 34px;
+    }
+
+    .demandes-table-header h2 {
+        font-size: 23px;
+    }
+
+}
+
+@media screen and (max-width: 900px) {
+    .dossier-chien {
+        flex-wrap: wrap;
+        padding: 25px;
+        gap: 20px;
+    }
+
+    .dossier-photo {
+        width: 125px;
+        height: 125px;
+    }
+
+    .dossier-statut {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 18px;
+    }
+
+    .dossier-bloc {
+        padding: 25px;
+    }
+
+}
+
+/* Téléphones */
+@media screen and (max-width: 600px) {
+    .demandes-statistiques {
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .demande-stat {
+        width: calc((100% - 15px) / 2);
+        padding: 16px;
+        gap: 10px;
+        border-radius: 13px;
+    }
+
+    .demande-stat-header {
+        gap: 7px;
+    }
+
+    .demande-stat-header h2 {
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .stat-indicateur {
+        width: 9px;
+        height: 9px;
+    }
+
+    .stat-nombre {
+        font-size: 30px;
+    }
+
+    .demande-stat p {
+        font-size: 13px;
+    }
+
+    .demandes-table-header h2 {
+        font-size: 21px;
+    }
+
+    .demandes-table-header p {
+        font-size: 14px;
+    }
+
+    .dossier-chien {
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .dossier-photo {
+        width: 140px;
+        height: 140px;
+    }
+
+    .dossier-chien-infos {
+        align-items: center;
+        width: 100%;
+    }
+
+    .dossier-chien-infos h2 {
+        font-size: 25px;
+    }
+
+    .dossier-statut {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .dossier-bloc {
+        padding: 20px;
+    }
+
+    .dossier-bloc h2 {
+        font-size: 19px;
+    }
+
+    .dossier-motivation {
+        padding: 18px;
+    }
+
+    .dossier-motivation p {
+        font-size: 15px;
+    }
+
+    .dossier-form-statut {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dossier-champ-statut {
+        flex: auto;
+    }
+
+    .dossier-actions-contact {
+        flex-direction: column;
+    }
+
+    .dossier-form-statut .admin-btn-add,
+    .dossier-actions-contact,
+    .dossier-actions-contact a {
+        width: 100%;
+    }
+
+}
+
+@media screen and (max-width: 360px) {
+    .demande-stat {
+        width: 100%;
+    }
+
+}
+
+/* Réduction des animations */
+@media (prefers-reduced-motion: reduce) {
+    .demande-stat,
+    .demande-contact a {
+        transition: none;
+    }
+
+    .demande-stat:hover {
+        transform: none;
+    }
+
+}
+
+/* Analyse de compatibilité */
+.analyse-resume {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.analyse-compteur {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+    padding: 22px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.analyse-compteur strong { font-size: 32px; font-weight: 800; line-height: 1.2; }
+.analyse-compteur span { font-size: 15px; font-weight: 700; }
+.compteur-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+.compteur-warning { background: #ffedd5; color: #9a3412; border: 1px solid #fed7aa; }
+.compteur-success { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+
+.analyse-bloc {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px 25px;
+    border-radius: 12px;
+    border-left: 5px solid;
+    overflow-wrap: anywhere;
+}
+
+.analyse-bloc h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    color: inherit;
+}
+
+.analyse-bloc h3 span { font-size: 20px; flex-shrink: 0; }
+.analyse-bloc ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding-left: 22px;
+    list-style: disc;
+}
+
+.analyse-bloc li { font-size: 15px; line-height: 1.6; color: inherit; }
+.analyse-danger { background: #fef2f2; border-left-color: #dc2626; color: #991b1b; }
+.analyse-warning { background: #fff7ed; border-left-color: #f97316; color: #9a3412; }
+.analyse-success { background: #f0fdf4; border-left-color: #16a34a; color: #166534; }
+.analyse-information { padding: 18px 20px; background: #f3f4f6; border-radius: 12px; }
+.analyse-information p { margin: 0; font-size: 14px; font-style: italic; line-height: 1.6; color: #4b5563; }
+
+@media (max-width: 768px) {
+    .analyse-resume { gap: 12px; }
+    .analyse-compteur { padding: 18px 10px; }
+    .analyse-compteur strong { font-size: 28px; }
+    .analyse-compteur span { font-size: 13px; }
+}
+
+@media (max-width: 600px) {
+    .analyse-resume { flex-direction: column; }
+    .analyse-compteur { flex-direction: row; justify-content: flex-start; gap: 15px; padding: 15px 20px; }
+    .analyse-compteur strong { font-size: 26px; }
+    .analyse-compteur span, .analyse-bloc li { font-size: 14px; }
+    .analyse-bloc { padding: 18px; }
+    .analyse-bloc h3 { font-size: 16px; }
+    .analyse-information { padding: 15px; }
+}

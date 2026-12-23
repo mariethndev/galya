@@ -1,0 +1,307 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Adopter {{ chien.nom }} - Galya{% endblock %}
+
+{% block body %}
+
+<section class="adoption-section">
+
+    <div class="adoption-container">
+
+        {# ==========================
+           Retour à la liste
+        ========================== #}
+
+        <a href="{{ path('app_chiens') }}"
+           class="btn-retour">
+            ‹ Retour aux chiens
+        </a>
+
+        {# ==========================
+           En-tête du formulaire
+        ========================== #}
+
+        <div class="adoption-header">
+
+            <h1>
+                Je souhaite adopter <span>{{ chien.nom }}</span>
+            </h1>
+
+            <p>
+                Une adoption est un engagement pour la vie.
+                Prenez quelques instants pour nous présenter
+                votre projet d'adoption.
+            </p>
+
+        </div>
+
+        {# ==========================
+           Présentation du chien
+        ========================== #}
+
+        <div class="adoption-chien">
+
+            {% if chien.image %}
+
+                <img
+                    src="{{ asset('images/chiens/' ~ chien.image) }}"
+                    alt="Photo de {{ chien.nom }}"
+                    class="adoption-photo"
+                >
+
+            {% endif %}
+
+            <div class="adoption-chien-infos">
+
+                <h2>{{ chien.nom }}</h2>
+
+                <div class="adoption-badges">
+
+                    <span>
+                        {{ chien.race ?? 'Race inconnue' }}
+                    </span>
+
+                    <span>
+                        {{ chien.sexe ?? 'Sexe inconnu' }}
+                    </span>
+
+                    {% if chien.dateNaissance %}
+
+                        {% set age = chien.dateNaissance.diff(date()) %}
+
+                        {% if age.y > 0 %}
+
+                            <span>
+                                {{ age.y }} an{{ age.y > 1 ? 's' : '' }}
+                            </span>
+
+                        {% else %}
+
+                            <span>{{ age.m }} mois</span>
+
+                        {% endif %}
+
+                    {% endif %}
+
+                </div>
+
+                <p>Galya - Refuge animalier</p>
+
+                {% if chien.fraisAdoption is not null %}
+
+                    <p class="adoption-frais">
+                        Frais d'adoption :
+                        <strong>{{ chien.fraisAdoption }} €</strong>
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {# ==========================
+           Introduction
+        ========================== #}
+
+        <div class="adoption-information">
+
+            <p>
+                Ce formulaire permet à notre équipe de mieux
+                comprendre votre situation et de vérifier que
+                votre environnement correspond aux besoins
+                de {{ chien.nom }}.
+            </p>
+
+            <p>
+                L'envoi de cette demande ne garantit pas
+                l'acceptation de l'adoption.
+            </p>
+
+        </div>
+
+        {# ==========================
+           Début du formulaire
+        ========================== #}
+
+        {{ form_start(form, {
+            attr: {
+                class: 'form-adoption'
+            }
+        }) }}
+
+            {{ form_errors(form) }}
+
+            {# ==========================
+               Informations personnelles
+            ========================== #}
+
+            <section class="adoption-bloc">
+
+                <h2>
+                    <span>01</span>
+                    Vos informations personnelles
+                </h2>
+
+                <div class="adoption-row">
+
+                    {{ form_row(form.nom) }}
+
+                    {{ form_row(form.prenom) }}
+
+                    {{ form_row(form.email) }}
+
+                    {{ form_row(form.telephone) }}
+
+                    {{ form_row(form.ville) }}
+
+                    {{ form_row(form.codePostal) }}
+
+                </div>
+
+            </section>
+
+            {# ==========================
+               Logement
+            ========================== #}
+
+            <section class="adoption-bloc">
+
+                <h2>
+                    <span>02</span>
+                    Votre logement
+                </h2>
+
+                <div class="adoption-column">
+
+                    {{ form_row(form.logement) }}
+
+                </div>
+
+                <div class="adoption-row">
+
+                    {{ form_row(form.jardin) }}
+
+                    {{ form_row(form.jardinCloture) }}
+
+                </div>
+
+            </section>
+
+            {# ==========================
+               Composition du foyer
+            ========================== #}
+
+            <section class="adoption-bloc">
+
+                <h2>
+                    <span>03</span>
+                    Votre foyer
+                </h2>
+
+                <div class="adoption-row">
+
+                    {{ form_row(form.enfants) }}
+
+                    {{ form_row(form.autresAnimaux) }}
+
+                </div>
+
+                <div class="adoption-column">
+
+                    {{ form_row(form.precisionAnimaux) }}
+
+                </div>
+
+            </section>
+
+            {# ==========================
+               Disponibilité et expérience
+            ========================== #}
+
+            <section class="adoption-bloc">
+
+                <h2>
+                    <span>04</span>
+                    Votre quotidien
+                </h2>
+
+                <div class="adoption-row">
+
+                    {{ form_row(form.tempsAbsence) }}
+
+                    {{ form_row(form.experienceChien) }}
+
+                </div>
+
+            </section>
+
+            {# ==========================
+               Motivation
+            ========================== #}
+
+            <section class="adoption-bloc">
+
+                <h2>
+                    <span>05</span>
+                    Votre projet d'adoption
+                </h2>
+
+                <div class="adoption-column">
+
+                    {{ form_row(form.motivation) }}
+
+                </div>
+
+                <p class="adoption-aide">
+                    Entre 30 et 2 000 caractères.
+                </p>
+
+            </section>
+
+            {# ==========================
+               Informations complémentaires
+            ========================== #}
+
+            <div class="adoption-information">
+
+                <h3>Et après votre demande ?</h3>
+
+                <p>
+                    Notre équipe étudiera votre demande
+                    d'adoption et vous contactera par téléphone
+                    ou par e-mail afin d'échanger avec vous.
+                </p>
+
+                <p>
+                    Vos informations personnelles seront utilisées
+                    pour le traitement de votre demande d'adoption.
+                </p>
+
+            </div>
+
+            {# ==========================
+               Actions du formulaire
+            ========================== #}
+
+            <div class="adoption-actions">
+
+                <a href="{{ path('app_chiens') }}"
+                   class="btn-annuler">
+                    Annuler
+                </a>
+
+                <button type="submit"
+                        class="btn-envoyer-adoption">
+                    Envoyer ma demande d'adoption
+                </button>
+
+            </div>
+
+        {{ form_end(form) }}
+
+    </div>
+
+</section>
+
+{% endblock %}

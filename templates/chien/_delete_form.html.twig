@@ -1,0 +1,171 @@
+{# ==========================
+   Bouton de suppression
+========================== #}
+
+<button
+    type="button"
+    class="btn-delete"
+    aria-label="Supprimer {{ chien.nom }}"
+    aria-haspopup="dialog"
+    aria-controls="delete-modal-{{ chien.id }}"
+    onclick="document.getElementById('delete-modal-{{ chien.id }}').showModal()"
+>
+
+    {# Icône poubelle #}
+
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+    >
+        <path d="M3 6h18"/>
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+        <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+        <path d="M10 11v6"/>
+        <path d="M14 11v6"/>
+    </svg>
+
+    Supprimer
+
+</button>
+
+{# ==========================
+   Modale de confirmation
+========================== #}
+
+<dialog
+    id="delete-modal-{{ chien.id }}"
+    class="delete-modal"
+    aria-labelledby="delete-title-{{ chien.id }}"
+    aria-describedby="delete-description-{{ chien.id }} delete-warning-{{ chien.id }}"
+>
+
+    <div class="delete-modal-content">
+
+        {# Croix de fermeture #}
+
+        <button
+            type="button"
+            class="delete-close"
+            aria-label="Fermer la fenêtre de confirmation"
+            onclick="this.closest('dialog').close()"
+        >
+            ×
+        </button>
+
+        {# ==========================
+           Photographie du chien
+        ========================== #}
+
+        {% if chien.image %}
+
+            <img
+                src="{{ asset('images/chiens/' ~ chien.image) }}"
+                alt="Photo de {{ chien.nom }}"
+                class="delete-photo"
+            >
+
+        {% else %}
+
+            <div class="delete-icon" aria-hidden="true">
+                !
+            </div>
+
+        {% endif %}
+
+        {# ==========================
+           Titre dynamique
+        ========================== #}
+
+        <h2 id="delete-title-{{ chien.id }}">
+            Supprimer {{ chien.nom }} ?
+        </h2>
+
+        {# ==========================
+           Message de confirmation
+        ========================== #}
+
+        <p
+            id="delete-description-{{ chien.id }}"
+            class="delete-description"
+        >
+            Êtes-vous sûr de vouloir supprimer
+            <strong>{{ chien.nom }}</strong>
+            de la liste des chiens ?
+        </p>
+
+        {# ==========================
+           Message d'avertissement
+        ========================== #}
+
+        <div
+            class="delete-warning"
+            id="delete-warning-{{ chien.id }}"
+        >
+
+            <span aria-hidden="true">⚠</span>
+
+            <p>
+                Cette action est irréversible.
+                Toutes les informations enregistrées concernant
+                <strong>{{ chien.nom }}</strong>
+                seront définitivement supprimées de la base de données.
+            </p>
+
+        </div>
+
+        {# ==========================
+           Boutons de confirmation
+        ========================== #}
+
+        <div class="delete-modal-actions">
+
+            {# Bouton annuler #}
+
+            <button
+                type="button"
+                class="btn-delete-cancel"
+                onclick="this.closest('dialog').close()"
+                autofocus
+            >
+                Annuler
+            </button>
+
+            {# Formulaire de suppression #}
+
+            <form
+                method="post"
+                action="{{ path('app_chien_delete', { id: chien.id }) }}"
+            >
+
+                {# Protection CSRF #}
+
+                <input
+                    type="hidden"
+                    name="_token"
+                    value="{{ csrf_token('delete' ~ chien.id) }}"
+                >
+
+                {# Confirmation définitive #}
+
+                <button
+                    type="submit"
+                    class="btn-delete-confirm"
+                >
+                    Supprimer
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</dialog>

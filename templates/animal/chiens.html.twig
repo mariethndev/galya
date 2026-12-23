@@ -8,9 +8,49 @@
 
     <h1>Nos chiens <span>à adopter</span></h1>
 
-    <p class="nombre-chiens">
-        {{ chiens|length }} chien{{ chiens|length > 1 ? 's' : '' }}
-    </p>
+    {# Formulaire de filtres #}
+    <form method="get" action="{{ path('app_chiens') }}" class="chiens-filtres">
+
+        <div class="filtre-group">
+            <label for="sexe">Sexe</label>
+            <select name="sexe" id="sexe">
+                <option value="">Tous</option>
+                <option value="Mâle" {{ filtres.sexe == 'Mâle' ? 'selected' : '' }}>Mâle</option>
+                <option value="Femelle" {{ filtres.sexe == 'Femelle' ? 'selected' : '' }}>Femelle</option>
+            </select>
+        </div>
+
+        <div class="filtre-group">
+            <label for="taille">Taille</label>
+            <select name="taille" id="taille">
+                <option value="">Toutes</option>
+                <option value="Petit" {{ filtres.taille == 'Petit' ? 'selected' : '' }}>Petit</option>
+                <option value="Moyen" {{ filtres.taille == 'Moyen' ? 'selected' : '' }}>Moyen</option>
+                <option value="Grand" {{ filtres.taille == 'Grand' ? 'selected' : '' }}>Grand</option>
+            </select>
+        </div>
+
+        <div class="filtre-checks">
+            <label>
+                <input type="checkbox" name="urgence" value="1" {{ filtres.urgence ? 'checked' : '' }}>
+                Urgence SOS
+            </label>
+            <label>
+                <input type="checkbox" name="chats" value="1" {{ filtres.chats ? 'checked' : '' }}>
+                OK chats
+            </label>
+            <label>
+                <input type="checkbox" name="enfants" value="1" {{ filtres.enfants ? 'checked' : '' }}>
+                OK enfants
+            </label>
+        </div>
+
+        <div class="filtre-actions">
+            <button type="submit" class="btn-primary">Filtrer</button>
+            <a href="{{ path('app_chiens') }}" class="btn-secondary">Réinitialiser</a>
+        </div>
+
+    </form>
 
     <div class="container-chiens">
 
@@ -20,7 +60,7 @@
 
         {% else %}
 
-            <p>Aucun chien disponible à l'adoption.</p>
+            <p>Aucun chien disponible à l'adoption ne correspond à vos critères.</p>
 
         {% endfor %}
 

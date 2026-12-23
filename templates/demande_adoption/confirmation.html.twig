@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Demande envoyée - Galya{% endblock %}
+
+{% block body %}
+
+<section class="confirmation-section">
+
+    <div class="confirmation-container">
+
+        <div class="confirmation-card">
+
+            <div class="confirmation-icon" aria-hidden="true">
+                ✓
+            </div>
+
+            <h1>Demande envoyée avec succès !</h1>
+
+            <p class="confirmation-description">
+                Merci pour votre demande d'adoption concernant
+                <strong>{{ nomChien }}</strong>.
+            </p>
+
+            <p>
+                Notre équipe va étudier attentivement
+                votre dossier.
+            </p>
+
+            <p>
+                Vous serez contacté par le refuge Galya
+                par téléphone ou par e-mail afin d'échanger
+                sur votre projet d'adoption.
+            </p>
+
+            <div class="confirmation-actions">
+
+                <a href="{{ path('app_chiens') }}"
+                   class="btn-annuler">
+                    Nos chiens
+                </a>
+
+                <a href="{{ path('app_accueil') }}"
+                   class="btn-envoyer-adoption">
+                    Retour à l'accueil
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

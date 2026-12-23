@@ -1,0 +1,419 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Demandes d'adoption - Administration Galya{% endblock %}
+
+{% block body %}
+
+<section class="admin-section">
+
+    <div class="admin-container">
+
+        {# ==========================
+           Messages de succès
+        ========================== #}
+
+        {% for message in app.flashes('success') %}
+
+            <div class="alert alert-success" role="status">
+                ✓ {{ message }}
+            </div>
+
+        {% endfor %}
+
+        {# ==========================
+           Messages d'erreur
+        ========================== #}
+
+        {% for message in app.flashes('error') %}
+
+            <div class="alert alert-error" role="alert">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+        {# ==========================
+           Messages d'avertissement
+        ========================== #}
+
+        {% for message in app.flashes('warning') %}
+
+            <div class="alert alert-warning" role="status">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+        {# ==========================
+           En-tête de l'administration
+        ========================== #}
+
+        <div class="admin-header">
+
+            <div>
+
+                <h1>Demandes <span>d'adoption</span></h1>
+
+                <p>
+                    {{ totalDemandes }}
+                    demande{{ totalDemandes > 1 ? 's' : '' }}
+                    reçue{{ totalDemandes > 1 ? 's' : '' }}
+                </p>
+
+            </div>
+
+            <a href="{{ path('app_chien_index') }}"
+               class="admin-btn-add">
+                Gestion des chiens
+            </a>
+
+        </div>
+
+        {# ==========================
+           Statistiques des demandes
+        ========================== #}
+
+        <div class="demandes-statistiques">
+
+            {# Demandes en attente #}
+
+            <div class="demande-stat stat-attente">
+
+                <div class="demande-stat-header">
+
+                    <span class="stat-indicateur"></span>
+
+                    <h2>En attente</h2>
+
+                </div>
+
+                <strong class="stat-nombre">
+                    {{ demandesEnAttente }}
+                </strong>
+
+                <p>Nouvelles demandes</p>
+
+            </div>
+
+            {# Demandes en cours d'étude #}
+
+            <div class="demande-stat stat-encours">
+
+                <div class="demande-stat-header">
+
+                    <span class="stat-indicateur"></span>
+
+                    <h2>En cours d'étude</h2>
+
+                </div>
+
+                <strong class="stat-nombre">
+                    {{ demandesEnCours }}
+                </strong>
+
+                <p>Dossiers en cours d'analyse</p>
+
+            </div>
+
+            {# Demandes acceptées #}
+
+            <div class="demande-stat stat-acceptee">
+
+                <div class="demande-stat-header">
+
+                    <span class="stat-indicateur"></span>
+
+                    <h2>Acceptées</h2>
+
+                </div>
+
+                <strong class="stat-nombre">
+                    {{ demandesAcceptees }}
+                </strong>
+
+                <p>Candidatures acceptées</p>
+
+            </div>
+
+            {# Demandes refusées #}
+
+            <div class="demande-stat stat-refusee">
+
+                <div class="demande-stat-header">
+
+                    <span class="stat-indicateur"></span>
+
+                    <h2>Refusées</h2>
+
+                </div>
+
+                <strong class="stat-nombre">
+                    {{ demandesRefusees }}
+                </strong>
+
+                <p>Candidatures refusées</p>
+
+            </div>
+
+        </div>
+
+        {# ==========================
+           Titre du tableau
+        ========================== #}
+
+        <div class="demandes-table-header">
+
+            <h2>Liste des demandes</h2>
+
+            <p>
+                Consultez les dossiers et étudiez
+                les candidatures des futurs adoptants.
+            </p>
+
+        </div>
+
+        {# ==========================
+           Tableau des demandes
+        ========================== #}
+
+        <div class="admin-table-container">
+
+            <table class="admin-table demandes-table"
+                   aria-label="Liste des demandes d'adoption">
+
+                <thead>
+
+                    <tr>
+                        <th scope="col">Référence</th>
+                        <th scope="col">Chien</th>
+                        <th scope="col">Demandeur</th>
+                        <th scope="col">Ville</th>
+                        <th scope="col">Date de réception</th>
+                        <th scope="col">Statut</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for demande in demandes %}
+
+                        <tr>
+
+                            {# ==========================
+                               Référence de la demande
+                            ========================== #}
+
+                            <td>
+
+                                <span class="demande-reference">
+                                    #{{ demande.id }}
+                                </span>
+
+                            </td>
+
+                            {# ==========================
+                               Chien concerné
+                            ========================== #}
+
+                            <td>
+
+                                <div class="demande-chien">
+
+                                    {% if demande.chien.image %}
+
+                                        <img
+                                            src="{{ asset('images/chiens/' ~ demande.chien.image) }}"
+                                            alt="Photo de {{ demande.chien.nom }}"
+                                            class="admin-photo"
+                                            width="60"
+                                            height="60"
+                                            loading="lazy"
+                                        >
+
+                                    {% else %}
+
+                                        <div class="demande-photo-vide">
+                                            Sans photo
+                                        </div>
+
+                                    {% endif %}
+
+                                    <div class="demande-chien-infos">
+
+                                        <strong>
+                                            {{ demande.chien.nom }}
+                                        </strong>
+
+                                        <span>
+                                            {{ demande.chien.race ?? 'Race inconnue' }}
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            {# ==========================
+                               Informations du demandeur
+                            ========================== #}
+
+                            <td>
+
+                                <div class="demande-contact">
+
+                                    <strong>
+                                        {{ demande.prenom }}
+                                        {{ demande.nom|upper }}
+                                    </strong>
+
+                                    <a href="mailto:{{ demande.email }}">
+                                        {{ demande.email }}
+                                    </a>
+
+                                    <a href="tel:{{ demande.telephone|replace({' ': ''}) }}">
+                                        {{ demande.telephone }}
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                            {# ==========================
+                               Localisation
+                            ========================== #}
+
+                            <td>
+
+                                <div class="demande-localisation">
+
+                                    <strong>
+                                        {{ demande.ville }}
+                                    </strong>
+
+                                    <span>
+                                        {{ demande.codePostal }}
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+                            {# ==========================
+                               Date de réception
+                            ========================== #}
+
+                            <td>
+
+                                <div class="demande-date">
+
+                                    <strong>
+                                        {{ demande.createdAt|date('d/m/Y') }}
+                                    </strong>
+
+                                    <span>
+                                        à {{ demande.createdAt|date('H:i') }}
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+                            {# ==========================
+                               Statut de la demande
+                            ========================== #}
+
+                            <td>
+
+                                {% if demande.statut == 'EN_ATTENTE' %}
+
+                                    <span class="admin-badge badge-warning">
+                                        En attente
+                                    </span>
+
+                                {% elseif demande.statut == 'EN_COURS' %}
+
+                                    <span class="admin-badge badge-info">
+                                        En cours d'étude
+                                    </span>
+
+                                {% elseif demande.statut == 'ACCEPTEE' %}
+
+                                    <span class="admin-badge badge-success">
+                                        Acceptée
+                                    </span>
+
+                                {% elseif demande.statut == 'REFUSEE' %}
+
+                                    <span class="admin-badge badge-danger">
+                                        Refusée
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="admin-badge badge-secondary">
+                                        Statut inconnu
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            {# ==========================
+                               Actions administrateur
+                            ========================== #}
+
+                            <td>
+
+                                <div class="admin-actions">
+
+                                    <a
+                                        href="{{ path('app_admin_demande_show', {
+                                            id: demande.id
+                                        }) }}"
+                                        class="admin-btn-edit"
+                                        aria-label="Consulter la demande de {{ demande.prenom }} {{ demande.nom }} pour {{ demande.chien.nom }}"
+                                    >
+                                        Consulter
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% else %}
+
+                        {# ==========================
+                           Aucune demande enregistrée
+                        ========================== #}
+
+                        <tr>
+
+                            <td colspan="7" class="admin-empty">
+
+                                <p>
+                                    Aucune demande d'adoption
+                                    pour le moment.
+                                </p>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

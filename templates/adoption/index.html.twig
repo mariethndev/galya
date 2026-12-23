@@ -1,0 +1,82 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Conditions d'adoption - Galya{% endblock %}
+
+{% block body %}
+<section class="adoption-page">
+    <div class="adoption-container">
+
+        {# En-tête #}
+        <header class="adoption-header">
+            <h1>Adopter un <span class="text-accent">compagnon</span></h1>
+            <p class="adoption-lead">
+                Adopter au refuge Galya, c'est offrir une seconde chance à un chien
+                tout en s'engageant de manière réfléchie pour toute sa vie.
+            </p>
+        </header>
+
+        {# Étapes de l'adoption #}
+        <section class="adoption-steps">
+            <h2>Comment se passe l'adoption ?</h2>
+            <div class="steps-grid">
+                <article class="step-card">
+                    <span class="step-number">1</span>
+                    <h3>Découvrez nos chiens</h3>
+                    <p>Parcourez les fiches de nos chiens disponibles et repérez celui qui correspond à votre mode de vie.</p>
+                </article>
+                <article class="step-card">
+                    <span class="step-number">2</span>
+                    <h3>Venez nous rencontrer</h3>
+                    <p>Passez au refuge à Commercy ou contactez-nous pour échanger avec notre équipe et faire connaissance avec l'animal.</p>
+                </article>
+                <article class="step-card">
+                    <span class="step-number">3</span>
+                    <h3>Période de réflexion</h3>
+                    <p>Nous validons ensemble les conditions d'accueil (environnement, temps de présence, compatibilités).</p>
+                </article>
+                <article class="step-card">
+                    <span class="step-number">4</span>
+                    <h3>Le grand départ</h3>
+                    <p>Signature du contrat d'adoption, remise du carnet de santé et départ vers sa nouvelle famille.</p>
+                </article>
+            </div>
+        </section>
+
+        {# Conditions & frais #}
+        <section class="adoption-infos">
+            <div class="info-card">
+                <h2>Documents à fournir</h2>
+                <ul>
+                    <li>Pièce d'identité en cours de validité</li>
+                    <li>Justificatif de domicile de moins de 3 mois</li>
+                    <li>Justificatif de revenus (ou attestation)</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h2>Participation financière</h2>
+                <p>
+                    Les frais d'adoption couvrent une partie des frais vétérinaires engagés par le refuge :
+                </p>
+                <ul>
+                    <li>Identification par puce électronique</li>
+                    <li>Vaccination à jour et vermifugation</li>
+                    <li>Stérilisation / castration</li>
+                    <li>Suivi vétérinaire avant le départ</li>
+                </ul>
+            </div>
+        </section>
+
+        {# Bouton d'action #}
+        <div class="adoption-cta">
+            <p>Prêt à rencontrer votre futur compagnon ?</p>
+            <div class="cta-buttons">
+                <a href="{{ path('app_accueil') }}" class="btn-secondary">Retour à l'accueil</a>
+                {# Adapte le nom de route si ta liste de chiens s'appelle autrement #}
+                <a href="{{ path('app_chien_index') }}" class="btn-primary">Voir nos chiens ›</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

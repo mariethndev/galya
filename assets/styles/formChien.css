@@ -1,0 +1,543 @@
+/* ==========================
+   Page du formulaire
+========================== */
+
+.admin-form-section {
+    background-color: var(--background-beige);
+    padding: 60px 5%;
+    min-height: 80vh;
+}
+
+.admin-form-container {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+/* ==========================
+   En-tête
+========================== */
+
+.admin-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.admin-form-header h1 {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--title-color);
+    margin-bottom: 10px;
+}
+
+.admin-form-header h1 span {
+    color: var(--primary-dark);
+}
+
+.admin-form-header p {
+    font-size: 16px;
+    color: var(--text-color);
+}
+
+/* ==========================
+   Bouton retour
+========================== */
+
+.btn-retour {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: var(--white);
+    color: var(--title-color);
+    border: 1px solid #DDDDDD;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-retour:hover {
+    background-color: var(--title-color);
+    color: var(--white);
+}
+
+/* ==========================
+   Formulaire principal
+========================== */
+
+.form-chien {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* ==========================
+   Blocs du formulaire
+========================== */
+
+.form-bloc {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    background-color: var(--white);
+    border-radius: 18px;
+    padding: 35px;
+    border: 1px solid #EEEEEE;
+    border-top: 4px solid var(--primary-color);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.form-bloc h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--title-color);
+    padding-bottom: 18px;
+    border-bottom: 1px solid #EEEEEE;
+}
+
+/* ==========================
+   Organisation des champs
+========================== */
+
+.form-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+/* Deux champs par ligne */
+
+.form-row > div {
+    display: flex;
+    flex-direction: column;
+    width: calc((100% - 25px) / 2);
+    min-width: 0;
+    gap: 10px;
+}
+
+/* Champs sur toute la largeur */
+
+.form-column {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.form-column > div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 10px;
+}
+
+/* ==========================
+   Labels
+========================== */
+
+.form-chien label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--title-color);
+}
+
+/* Champs obligatoires */
+
+.form-chien label.required::after {
+    content: " *";
+    color: #B91C1C;
+}
+
+/* ==========================
+   Champs de saisie
+========================== */
+
+.form-chien input:not([type="checkbox"]):not([type="hidden"]):not([type="file"]),
+.form-chien textarea,
+.form-chien select {
+    width: 100%;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid #AAAAAA;
+    border-radius: 9px;
+    background-color: var(--white);
+    color: var(--title-color);
+    font-size: 15px;
+    font-family: inherit;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-chien input::placeholder,
+.form-chien textarea::placeholder {
+    color: #757575;
+}
+
+/* ==========================
+   Focus des champs
+========================== */
+
+.form-chien input:focus,
+.form-chien textarea:focus,
+.form-chien select:focus {
+    outline: 2px solid var(--primary-dark);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(255, 117, 31, 0.12);
+}
+
+/* ==========================
+   Zones de texte
+========================== */
+
+.form-chien textarea {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* ==========================
+   Listes déroulantes
+========================== */
+
+.form-chien select {
+    cursor: pointer;
+}
+
+.form-chien select:hover {
+    border-color: var(--primary-color);
+}
+
+.form-chien select option {
+    background-color: var(--white);
+    color: var(--title-color);
+}
+
+/* ==========================
+   Photographie actuelle
+========================== */
+
+.form-photo-actuelle {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.form-photo-actuelle p {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--title-color);
+}
+
+.form-photo-actuelle img {
+    display: block;
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 3px solid var(--background-beige);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================
+   Sélection d'une photographie
+========================== */
+
+.form-chien input[type="file"] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 20px;
+    border: 2px dashed #AAAAAA;
+    border-radius: 12px;
+    background-color: var(--background-beige);
+    color: var(--text-color);
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color 0.3s, background-color 0.3s;
+}
+
+.form-chien input[type="file"]:hover {
+    border-color: var(--primary-color);
+    background-color: #FFF0E5;
+}
+
+/* Bouton choisir un fichier */
+
+.form-chien input[type="file"]::file-selector-button {
+    background-color: var(--primary-color);
+    color: var(--title-color);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    margin-right: 15px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.form-chien input[type="file"]::file-selector-button:hover {
+    background-color: var(--primary-dark);
+    color: var(--white);
+}
+
+/* ==========================
+   Cases à cocher
+========================== */
+
+.form-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.form-checkboxes > div {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    width: calc((100% - 30px) / 3);
+    background-color: var(--background-beige);
+    padding: 18px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.form-checkboxes > div:hover {
+    background-color: #FFE8D6;
+    border-color: var(--primary-color);
+}
+
+.form-checkboxes input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: var(--primary-dark);
+    cursor: pointer;
+}
+
+.form-checkboxes label {
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Case sélectionnée */
+
+.form-checkboxes > div:has(input:checked) {
+    background-color: #FFE8D6;
+    border-color: var(--primary-color);
+}
+
+/* ==========================
+   Textes d'aide Symfony
+========================== */
+
+.form-chien .help-text,
+.form-chien .form-text {
+    font-size: 13px;
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+/* ==========================
+   Messages d'erreur
+========================== */
+
+.form-chien ul {
+    list-style: none;
+    color: #991B1B;
+    background-color: #FEE2E2;
+    border-left: 4px solid #DC2626;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.form-chien ul li {
+    line-height: 1.5;
+}
+
+/* ==========================
+   Boutons du formulaire
+========================== */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-annuler,
+.btn-enregistrer {
+    display: inline-block;
+    padding: 15px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s,
+                color 0.3s,
+                transform 0.3s;
+}
+
+/* ==========================
+   Bouton annuler
+========================== */
+
+.btn-annuler {
+    background-color: var(--white);
+    color: var(--title-color);
+    border: 1px solid #CCCCCC;
+}
+
+.btn-annuler:hover {
+    background-color: var(--title-color);
+    color: var(--white);
+}
+
+/* ==========================
+   Bouton enregistrer
+========================== */
+
+.btn-enregistrer {
+    background-color: var(--primary-color);
+    color: var(--title-color);
+    border: 1px solid var(--primary-color);
+}
+
+.btn-enregistrer:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+/* ==========================
+   Accessibilité au clavier
+========================== */
+
+.form-actions a:focus-visible,
+.form-actions button:focus-visible,
+.btn-retour:focus-visible {
+    outline: 3px solid var(--primary-dark);
+    outline-offset: 4px;
+}
+
+/* ==========================
+   Responsive tablette
+========================== */
+
+@media screen and (max-width: 900px) {
+
+    .admin-form-section {
+        padding: 40px 25px;
+    }
+
+    .form-bloc {
+        padding: 25px;
+    }
+
+    .form-checkboxes > div {
+        width: calc((100% - 15px) / 2);
+    }
+}
+
+/* ==========================
+   Responsive mobile
+========================== */
+
+@media screen and (max-width: 600px) {
+
+    .admin-form-section {
+        padding: 30px 15px;
+    }
+
+    .admin-form-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .admin-form-header h1 {
+        font-size: 27px;
+    }
+
+    .form-bloc {
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .form-bloc h2 {
+        font-size: 19px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .form-row > div {
+        width: 100%;
+    }
+
+    .form-checkboxes > div {
+        width: 100%;
+    }
+
+    .form-photo-actuelle {
+        align-items: center;
+    }
+
+    .form-photo-actuelle img {
+        width: 150px;
+    }
+
+    .form-chien input[type="file"] {
+        padding: 15px;
+        font-size: 13px;
+    }
+
+    .form-chien input[type="file"]::file-selector-button {
+        padding: 10px 12px;
+        margin-right: 8px;
+        font-size: 13px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .btn-annuler,
+    .btn-enregistrer {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* ==========================
+   Réduction des animations
+========================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .form-chien *,
+    .btn-retour {
+        transition: none;
+    }
+
+    .btn-enregistrer:hover {
+        transform: none;
+    }
+}

@@ -1,3 +1,7 @@
+/* ==========================
+   Section des chiens
+========================== */
+
 .section-chiens {
     max-width: 1320px;
     margin: 0 auto;
@@ -18,10 +22,138 @@
 
 .nombre-chiens {
     text-align: center;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 600;
+    color: var(--text-color);
     margin-bottom: 25px;
 }
+
+/* ==========================
+   Barre de filtres
+========================== */
+
+.chiens-filtres {
+    background-color: #ffffff;
+    max-width: 1100px;
+    margin: 0 auto 2.5rem auto;
+    padding: 1.25rem 1.75rem;
+    border-radius: 12px;
+    border-top: 4px solid #f5761a;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+/* Listes déroulantes (Sexe, Taille) */
+
+.filtre-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 150px;
+}
+
+.filtre-group label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #2c2c2c;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.filtre-group select {
+    padding: 0.6rem 0.9rem;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 8px;
+    background-color: #fdf6f0;
+    color: #2c2c2c;
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filtre-group select:focus {
+    outline: none;
+    border-color: #f5761a;
+    box-shadow: 0 0 0 3px rgba(245, 118, 26, 0.15);
+}
+
+/* Cases à cocher (Urgence SOS, OK chats, OK enfants) */
+
+.filtre-checks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    padding-bottom: 0.45rem;
+}
+
+.filtre-checks label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #444;
+    cursor: pointer;
+    user-select: none;
+}
+
+.filtre-checks input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #f5761a;
+    cursor: pointer;
+}
+
+/* Boutons Filtrer / Réinitialiser */
+
+.filtre-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.filtre-actions .btn-primary,
+.filtre-actions .btn-secondary {
+    padding: 0.6rem 1.25rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filtre-actions .btn-primary {
+    background-color: #f5761a;
+    color: #ffffff;
+    border: 1.5px solid #f5761a;
+}
+
+.filtre-actions .btn-primary:hover {
+    background-color: #d96412;
+    border-color: #d96412;
+}
+
+.filtre-actions .btn-secondary {
+    background-color: #ffffff;
+    color: #555;
+    border: 1.5px solid #d0d0d0;
+}
+
+.filtre-actions .btn-secondary:hover {
+    border-color: #f5761a;
+    color: #f5761a;
+}
+
+/* ==========================
+   Conteneur des cards
+========================== */
 
 .container-chiens {
     display: flex;
@@ -29,7 +161,12 @@
     gap: 30px;
 }
 
+/* ==========================
+   Card chien cliquable
+========================== */
+
 .card-chien {
+    position: relative;
     display: flex;
     flex-direction: column;
     width: calc((100% - 90px) / 4);
@@ -37,7 +174,34 @@
     border: 1px solid #eeeeee;
     border-radius: 18px;
     overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+
+.card-chien a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Animation au survol */
+
+.card-chien:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+}
+
+/* Accessibilité au clavier */
+
+.card-chien:focus-visible {
+    outline: 3px solid var(--primary-dark);
+    outline-offset: 5px;
+}
+
+/* ==========================
+   Image du chien
+========================== */
 
 .card-chien-image {
     position: relative;
@@ -50,12 +214,14 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.4s;
+    transition: transform 0.4s ease;
 }
 
-.card-chien-image img:hover {
-    cursor: pointer;
+.card-chien:hover .card-chien-image img {
+    transform: scale(1.05);
 }
+
+/* Image indisponible */
 
 .card-image-vide {
     display: flex;
@@ -66,20 +232,55 @@
     color: var(--text-color);
 }
 
+/* ==========================
+   Icône favoris
+========================== */
+
+.form-favoris {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    margin: 0;
+}
+
 .card-favoris {
     position: absolute;
     top: 12px;
     right: 12px;
+    z-index: 2;
     display: flex;
     justify-content: center;
     align-items: center;
     width: 38px;
     height: 38px;
     border-radius: 50%;
+    border: none;
     background-color: var(--white);
     color: #203d59;
-    font-size: 25px;
+    font-size: 22px;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s ease, color 0.2s ease;
 }
+
+.form-favoris .card-favoris {
+    position: static;
+}
+
+.card-favoris:hover {
+    transform: scale(1.1);
+    color: #e63946;
+}
+
+.card-favoris.is-favori {
+    color: #e63946;
+}
+
+/* ==========================
+   Informations du chien
+========================== */
 
 .card-chien-content {
     display: flex;
@@ -94,7 +295,16 @@
     font-weight: 800;
     text-transform: uppercase;
     color: var(--title-color);
+    transition: color 0.3s ease;
 }
+
+.card-chien:hover h2 {
+    color: var(--primary-dark);
+}
+
+/* ==========================
+   Badges race, sexe et âge
+========================== */
 
 .card-chien-badges {
     display: flex;
@@ -110,11 +320,18 @@
     font-size: 14px;
 }
 
+/* ==========================
+   Nom du refuge
+========================== */
+
 .card-chien-refuge {
     font-size: 14px;
     color: var(--text-color);
 }
 
+/* ==========================
+   Bas de la card
+========================== */
 
 .card-chien-footer {
     display: flex;
@@ -123,6 +340,8 @@
     padding-top: 15px;
     min-height: 50px;
 }
+
+/* Badge adoption urgente */
 
 .badge-sos {
     display: flex;
@@ -137,12 +356,24 @@
     font-weight: bold;
 }
 
+/* Flèche vers la fiche individuelle */
+
 .card-fleche {
     margin-left: auto;
     font-size: 30px;
     font-weight: bold;
     color: var(--title-color);
+    transition: transform 0.3s ease, color 0.3s ease;
 }
+
+.card-chien:hover .card-fleche {
+    transform: translateX(5px);
+    color: var(--primary-color);
+}
+
+/* ==========================
+   Responsive
+========================== */
 
 @media screen and (max-width: 1024px) {
     .card-chien {
@@ -151,6 +382,32 @@
 }
 
 @media screen and (max-width: 768px) {
+    .chiens-filtres {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.25rem;
+    }
+
+    .filtre-group {
+        width: 100%;
+    }
+
+    .filtre-checks {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .filtre-actions {
+        width: 100%;
+    }
+
+    .filtre-actions .btn-primary,
+    .filtre-actions .btn-secondary {
+        flex: 1;
+        text-align: center;
+    }
+
     .card-chien {
         width: calc((100% - 30px) / 2);
     }
@@ -163,5 +420,26 @@
 
     .section-chiens h1 {
         font-size: 28px;
+    }
+}
+
+/* ==========================
+   Réduction des animations
+========================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .card-chien,
+    .card-chien-image img,
+    .card-chien-content h2,
+    .card-fleche,
+    .card-favoris {
+        transition: none;
+    }
+
+    .card-chien:hover,
+    .card-chien:hover .card-chien-image img,
+    .card-chien:hover .card-fleche,
+    .card-favoris:hover {
+        transform: none;
     }
 }

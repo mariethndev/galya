@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\ChienRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\DBAL\Types\Types;
 
@@ -130,9 +132,16 @@ class Chien
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $updatedAt = null;
 
+    /**
+     * @var Collection<int, DemandeAdoption>
+     */
+    #[ORM\OneToMany(targetEntity: DemandeAdoption::class, mappedBy: 'chien')]
+    private Collection $demandesAdoption;
+
     public function __construct()
     {
         $this->createdAt = new \DateTimeImmutable();
+        $this->demandesAdoption = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -191,15 +200,17 @@ class Chien
         return $this;
     }
 
-    // poids
+    // Poids
     public function getPoids(): ?float
     {
-        return $this->$poids;
+        return $this->poids;
     }
 
-    public function setPoids(?float $poids): static {
+    public function setPoids(?float $poids): static
+    {
         $this->poids = $poids;
-        return $this->poids;
+
+        return $this;
     }
 
     // image
@@ -587,6 +598,36 @@ class Chien
     public function setUpdatedAt(?\DateTimeImmutable $updatedAt): static
     {
         $this->updatedAt = $updatedAt;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, DemandeAdoption>
+     */
+    public function getDemandesAdoption(): Collection
+    {
+        return $this->demandesAdoption;
+    }
+
+    public function addDemandesAdoption(DemandeAdoption $demandesAdoption): static
+    {
+        if (!$this->demandesAdoption->contains($demandesAdoption)) {
+            $this->demandesAdoption->add($demandesAdoption);
+            $demandesAdoption->setChien($this);
+        }
+
+        return $this;
+    }
+
+    public function removeDemandesAdoption(DemandeAdoption $demandesAdoption): static
+    {
+        if ($this->demandesAdoption->removeElement($demandesAdoption)) {
+            // set the owning side to null (unless already changed)
+            if ($demandesAdoption->getChien() === $this) {
+                $demandesAdoption->setChien(null);
+            }
+        }
 
         return $this;
     }

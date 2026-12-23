@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Politique de confidentialité - Galya{% endblock %}
+
+{% block body %}
+<section class="legal-page">
+    <div class="legal-container">
+
+        <header class="legal-header">
+            <p class="legal-breadcrumb">
+                <a href="{{ path('app_accueil') }}">Accueil</a> › Politique de confidentialité
+            </p>
+            <h1>Politique de <span class="text-accent">confidentialité</span></h1>
+        </header>
+
+        <div class="legal-card">
+            <section class="legal-section">
+                <h2>1. Collecte des données</h2>
+                <p>
+                    Dans le cadre de l'utilisation du site Galya (connexion à un espace personnel ou demande d'adoption),
+                    certaines données personnelles peuvent être collectées : nom, prénom, adresse e-mail et informations nécessaires au traitement de votre demande.
+                </p>
+            </section>
+
+            <section class="legal-section">
+                <h2>2. Finalité du traitement</h2>
+                <p>
+                    Les données recueillies sont utilisées uniquement pour :
+                </p>
+                <ul>
+                    <li>Gérer l'accès à votre compte utilisateur ou administrateur</li>
+                    <li>Répondre à vos demandes de renseignements ou d'adoption</li>
+                    <li>Assurer le suivi des dossiers d'adoption</li>
+                </ul>
+            </section>
+
+            <section class="legal-section">
+                <h2>3. Conservation et sécurité</h2>
+                <p>
+                    Vos données sont conservées uniquement le temps nécessaire au traitement de votre demande
+                    et ne sont jamais vendues ni cédées à des tiers. Les mots de passe sont chiffrés en base de données.
+                </p>
+            </section>
+
+            <section class="legal-section">
+                <h2>4. Vos droits (RGPD)</h2>
+                <p>
+                    Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez d'un droit d'accès,
+                    de rectification et de suppression de vos données personnelles. Pour exercer ce droit, contactez-nous à :
+                    <strong>contact@galya.example</strong>.
+                </p>
+            </section>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

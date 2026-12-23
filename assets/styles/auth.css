@@ -1,0 +1,166 @@
+.auth-page {
+    background-color: #fdf6f0;
+    padding: 4rem 1.5rem;
+    min-height: 65vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-container {
+    max-width: 480px;
+    width: 100%;
+}
+
+.auth-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 2.5rem 2rem;
+    border-top: 4px solid #f5761a;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.auth-card h1 {
+    text-align: center;
+    font-size: 1.9rem;
+    color: #2c2c2c;
+    margin-bottom: 0.5rem;
+}
+
+.auth-subtitle {
+    text-align: center;
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 1.75rem;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #2c2c2c;
+}
+
+.form-group input {
+    padding: 0.7rem 0.9rem;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 8px;
+    background-color: #fdf6f0;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #2c2c2c;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #f5761a;
+    box-shadow: 0 0 0 3px rgba(245, 118, 26, 0.15);
+}
+
+.form-group-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    font-size: 0.88rem;
+    color: #555;
+    line-height: 1.4;
+}
+
+.form-group-check input[type="checkbox"] {
+    margin-top: 0.2rem;
+    width: 17px;
+    height: 17px;
+    accent-color: #f5761a;
+    cursor: pointer;
+}
+
+.auth-submit {
+    width: 100%;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 8px;
+    background-color: #f5761a;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-top: 0.5rem;
+}
+
+.auth-submit:hover {
+    background-color: #d96412;
+}
+
+.auth-footer {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 1.5rem;
+}
+
+.auth-footer a {
+    color: #f5761a;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Conteneur du champ mot de passe + bouton œil */
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+/* Laisse de la place à droite pour ne pas que le texte passe sous l'icône */
+.password-wrapper input {
+    width: 100%;
+    padding-right: 45px;
+}
+
+/* Bouton œil */
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    line-height: 1;
+    color: #777;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.toggle-password:hover {
+    color: #f5761a;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.toggle-password:focus-visible {
+    outline: 2px solid #f5761a;
+    border-radius: 4px;
+}

@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter un chien - Galya{% endblock %}
+
+{% block body %}
+
+<section class="admin-form-section">
+
+    <div class="admin-form-container">
+
+        <div class="admin-form-header">
+
+            <div>
+                <h1>Ajouter un <span>chien</span></h1>
+
+                <p>
+                    Renseignez les informations du nouvel animal.
+                </p>
+            </div>
+
+            <a href="{{ path('app_chien_index') }}"
+               class="btn-retour">
+                ‹ Retour à la liste
+            </a>
+
+        </div>
+
+        {{ include('chien/_form.html.twig', {
+            button_label: 'Enregistrer le chien'
+        }) }}
+
+    </div>
+
+</section>
+
+{% endblock %}

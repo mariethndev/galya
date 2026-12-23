@@ -1,11 +1,35 @@
 {% extends 'base.html.twig' %}
 
-{% block title %} Accueil {% endblock %}
+{% block title %}Accueil - Galya{% endblock %}
 
 {% block body %}
 
 <section class="hero">
-    <img src="../images/refuge.png" alt="">
+
+    <img src="{{ asset('images/refuge.png') }}"
+         alt="Le refuge animalier Galya à Commercy">
+
+    <div class="hero-content">
+
+        <h1>
+            Bienvenue au refuge
+            <span>Galya</span>
+        </h1>
+
+        <h2>Une seconde chance pour chaque animal.</h2>
+
+        <p>
+            Situé à Commercy, notre refuge accueille, protège
+            et accompagne les animaux abandonnés jusqu'à leur
+            adoption par une famille aimante.
+        </p>
+
+        <a href="{{ path('app_animal') }}" class="hero-button">
+            Découvrir nos animaux ›
+        </a>
+
+    </div>
+
 </section>
 
 {% endblock %}

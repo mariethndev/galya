@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes favoris - Galya{% endblock %}
+
+{% block body %}
+<section class="section-chiens">
+    <h1>Mes chiens <span>favoris</span></h1>
+
+    {% if chiens|length > 0 %}
+        <p class="nombre-chiens">
+            {{ chiens|length }} chien{{ chiens|length > 1 ? 's' : '' }} en favori{{ chiens|length > 1 ? 's' : '' }}
+        </p>
+
+        <div class="container-chiens">
+            {% for chien in chiens %}
+                {% include 'cardChien.html.twig' with { chien: chien } %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="nombre-chiens">
+            Vous n'avez pas encore de chien en favori.
+            <a href="{{ path('app_chiens') }}" style="color: var(--primary-color); font-weight: 600;">
+                Découvrir nos chiens
+            </a>
+        </p>
+    {% endif %}
+</section>
+{% endblock %}

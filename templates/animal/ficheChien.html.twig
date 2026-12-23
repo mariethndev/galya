@@ -1,0 +1,403 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ chien.nom }} - Galya{% endblock %}
+
+{% block body %}
+
+    {# Présentation du chien #}
+
+    <section class="fiche-hero">
+
+        <div class="fiche-container">
+
+            {# Fil d'Ariane #}
+
+            <div class="fil-ariane">
+
+                <a href="{{ path('app_accueil') }}">Accueil</a>
+                <span>›</span>
+
+                <a href="{{ path('app_chiens') }}">Nos chiens</a>
+                <span>›</span>
+
+                <span>{{ chien.nom }}</span>
+
+            </div>
+
+            <div class="fiche-presentation">
+
+                {# Informations principales #}
+
+                <div class="fiche-informations">
+
+                    <div class="fiche-titre">
+
+                        <h1>{{ chien.nom }}</h1>
+
+                        {% if chien.adoptionUrgente %}
+                            <span class="fiche-sos">
+                                Adoption urgente
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="fiche-identite">
+
+                        <div class="fiche-info">
+                            <h3>Espèce</h3>
+                            <p>Chien</p>
+                        </div>
+
+                        <div class="fiche-info">
+                            <h3>Sexe</h3>
+                            <p>{{ chien.sexe ?? 'Non renseigné' }}</p>
+                        </div>
+
+                        <div class="fiche-info">
+                            <h3>Race</h3>
+                            <p>{{ chien.race ?? 'Non renseignée' }}</p>
+                        </div>
+
+                        <div class="fiche-info">
+
+                            <h3>Âge</h3>
+
+                            {% if chien.dateNaissance %}
+
+                                {% set age = chien.dateNaissance.diff(date()) %}
+
+                                {% if age.y > 0 %}
+                                    <p>
+                                        {{ age.y }} an{{ age.y > 1 ? 's' : '' }}
+                                    </p>
+                                {% else %}
+                                    <p>{{ age.m }} mois</p>
+                                {% endif %}
+
+                                <small>
+                                    Né(e) le {{ chien.dateNaissance|date('d/m/Y') }}
+                                </small>
+
+                            {% else %}
+
+                                <p>Inconnu</p>
+
+                            {% endif %}
+
+                        </div>
+
+                        <div class="fiche-info">
+                            <h3>Poids</h3>
+
+                            <p>
+                                {{ chien.poids is not null ? chien.poids ~ ' kg' : 'Inconnu' }}
+                            </p>
+                        </div>
+
+                        <div class="fiche-info">
+                            <h3>Taille</h3>
+                            <p>{{ chien.taille ?? 'Non renseignée' }}</p>
+                        </div>
+
+                        <div class="fiche-info">
+                            <h3>Couleur</h3>
+                            <p>{{ chien.couleur ?? 'Non renseignée' }}</p>
+                        </div>
+
+                        <div class="fiche-info">
+                            <h3>Arrivée au refuge</h3>
+
+                            <p>
+                                {{ chien.dateArrivee
+                                    ? chien.dateArrivee|date('d/m/Y')
+                                    : 'Non renseignée' }}
+                            </p>
+                        </div>
+
+                        <div class="fiche-info">
+                            <h3>Disponibilité</h3>
+
+                            <p>
+                                {{ chien.disponible ? 'Disponible' : 'Indisponible' }}
+                            </p>
+                        </div>
+
+                    </div>
+
+                    {# Localisation du refuge #}
+
+                    <div class="fiche-refuge">
+
+                        <h3>Où trouver {{ chien.nom }} ?</h3>
+
+                        <p>Galya - Refuge animalier</p>
+                        <p>Commercy, France</p>
+
+                    </div>
+
+                    <a href="#conditions-adoption" class="fiche-button">
+                        Découvrir les conditions d'adoption ›
+                    </a>
+
+                </div>
+
+                {# Photographie #}
+
+                <div class="fiche-photo">
+
+                    {% if chien.image %}
+
+                        <img
+                            src="{{ asset('images/chiens/' ~ chien.image) }}"
+                            alt="Photo de {{ chien.nom }}"
+                        >
+
+                    {% else %}
+
+                        <div class="fiche-photo-vide">
+                            Photo à venir
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    {# Description et caractère #}
+
+    <section class="fiche-description">
+
+        <div class="fiche-container">
+
+            <h2>
+                En savoir plus sur
+                <span>{{ chien.nom }}</span>
+            </h2>
+
+            <p>
+                {{ chien.description ?? 'Description à venir.' }}
+            </p>
+
+            <h3>Mon caractère</h3>
+
+            <p>
+                {{ chien.caractere ?? 'Non renseigné' }}
+            </p>
+
+            <h3>Mon niveau d'énergie</h3>
+
+            <p>
+                {{ chien.niveauEnergie ?? 'Non renseigné' }}
+            </p>
+
+        </div>
+
+    </section>
+
+    {# Santé et compatibilités #}
+
+    <section class="fiche-details">
+
+        <div class="fiche-container">
+
+            <h2>
+                Mieux me <span>connaître</span>
+            </h2>
+
+            <div class="fiche-details-container">
+
+                {# Santé #}
+
+                <div class="fiche-bloc">
+
+                    <h3>Ma santé</h3>
+
+                    <ul>
+                        <li>
+                            Vaccins à jour
+                            <strong>
+                                {{ chien.vaccinsAJour is null
+                                    ? 'Inconnu'
+                                    : (chien.vaccinsAJour ? 'Oui' : 'Non') }}
+                            </strong>
+                        </li>
+
+                        <li>
+                            Stérilisé
+                            <strong>
+                                {{ chien.sterilise is null
+                                    ? 'Inconnu'
+                                    : (chien.sterilise ? 'Oui' : 'Non') }}
+                            </strong>
+                        </li>
+
+                        <li>
+                            Identifié
+                            <strong>
+                                {{ chien.identifie is null
+                                    ? 'Inconnu'
+                                    : (chien.identifie ? 'Oui' : 'Non') }}
+                            </strong>
+                        </li>
+
+                        <li>
+                            Handicap
+                            <strong>
+                                {{ chien.handicape is null
+                                    ? 'Inconnu'
+                                    : (chien.handicape ? 'Oui' : 'Non') }}
+                            </strong>
+                        </li>
+
+                        <li>
+                            Traitement en cours
+                            <strong>
+                                {{ chien.traitementEnCours is null
+                                    ? 'Inconnu'
+                                    : (chien.traitementEnCours ? 'Oui' : 'Non') }}
+                            </strong>
+                        </li>
+                    </ul>
+
+                </div>
+
+                {# Compatibilités #}
+
+                <div class="fiche-bloc">
+
+                    <h3>Mes compatibilités</h3>
+
+                    <ul>
+                        <li>
+                            Avec les chiens
+                            <strong>
+                                {{ chien.compatibleChiens is null
+                                    ? 'Inconnu'
+                                    : (chien.compatibleChiens ? 'Oui' : 'Non') }}
+                            </strong>
+                        </li>
+
+                        <li>
+                            Avec les chats
+                            <strong>
+                                {{ chien.compatibleChats is null
+                                    ? 'Inconnu'
+                                    : (chien.compatibleChats ? 'Oui' : 'Non') }}
+                            </strong>
+                        </li>
+
+                        <li>
+                            Avec les enfants
+                            <strong>
+                                {{ chien.compatibleEnfants is null
+                                    ? 'Inconnu'
+                                    : (chien.compatibleEnfants ? 'Oui' : 'Non') }}
+                            </strong>
+                        </li>
+
+                        <li>
+                            Propre
+                            <strong>
+                                {{ chien.propre is null
+                                    ? 'Inconnu'
+                                    : (chien.propre ? 'Oui' : 'Non') }}
+                            </strong>
+                        </li>
+
+                        <li>
+                            Supporte la solitude
+                            <strong>
+                                {{ chien.supporteSolitude is null
+                                    ? 'Inconnu'
+                                    : (chien.supporteSolitude ? 'Oui' : 'Non') }}
+                            </strong>
+                        </li>
+                    </ul>
+
+                </div>
+
+                {# Conditions de vie #}
+
+                <div class="fiche-bloc">
+
+                    <h3>Mes conditions de vie</h3>
+
+                    <ul>
+                        <li>
+                            Jardin requis
+                            <strong>
+                                {{ chien.jardinRequis is null
+                                    ? 'Inconnu'
+                                    : (chien.jardinRequis ? 'Oui' : 'Non') }}
+                            </strong>
+                        </li>
+
+                        <li>
+                            Vie en appartement
+                            <strong>
+                                {{ chien.compatibleAppartement is null
+                                    ? 'Inconnu'
+                                    : (chien.compatibleAppartement ? 'Oui' : 'Non') }}
+                            </strong>
+                        </li>
+
+                        <li>
+                            Niveau d'énergie
+                            <strong>
+                                {{ chien.niveauEnergie ?? 'Inconnu' }}
+                            </strong>
+                        </li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    {# Conditions d'adoption #}
+
+    <section class="fiche-adoption" id="conditions-adoption">
+
+        <div class="fiche-container">
+
+            <h2>
+                Comment adopter <span>{{ chien.nom }} ?</span>
+            </h2>
+
+            <p>
+                Vous souhaitez offrir une nouvelle vie à {{ chien.nom }} ?
+                Contactez notre refuge afin d'organiser une première rencontre.
+            </p>
+
+            {% if chien.fraisAdoption is not null %}
+
+                <p class="fiche-prix">
+                    Frais d'adoption : {{ chien.fraisAdoption }} €
+                </p>
+
+            {% endif %}
+
+            <div class="fiche-adoption-actions">
+                <a href="{{ path('app_adoption') }}" class="fiche-button">
+                    Voir les conditions et étapes d'adoption ›
+                </a>
+
+                <a href="{{ path('app_chiens') }}" class="fiche-button">
+                    ‹ Découvrir les autres chiens
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+{% endblock %}

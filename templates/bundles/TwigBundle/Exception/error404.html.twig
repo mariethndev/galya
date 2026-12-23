@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Page introuvable (404) - Galya{% endblock %}
+
+{% block body %}
+<section class="error-page">
+    <div class="error-container">
+        <div class="error-card">
+            <span class="error-code">404</span>
+            <h1>Oups, cette page a <span class="text-accent">disparu</span></h1>
+            <p>
+                La page que vous recherchez n'existe pas ou a été déplacée.
+                Pas d'inquiétude, nos chiens vous attendent sagement à l'accueil !
+            </p>
+            <div class="cta-buttons">
+                <a href="{{ path('app_accueil') }}" class="btn-secondary">Retour à l'accueil</a>
+                <a href="{{ path('app_chiens') }}" class="btn-primary">Voir nos chiens ›</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

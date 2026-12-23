@@ -1,60 +1,180 @@
 <article class="card-chien">
 
-    <div class="card-chien-image">
+    {# ==========================
+       Bouton favoris (hors du lien <a> pour un HTML valide)
+    ========================== #}
 
-        {% if chien.image %}
-            <img
-                src="{{ asset('images/chiens/' ~ chien.image) }}"
-                alt="Photo de {{ chien.nom }}"
-            >
-        {% else %}
-            <div class="card-image-vide">
-                Photo à venir
-            </div>
-        {% endif %}
+    {% if app.user %}
+        {% set estFavori = app.user.favoris.contains(chien) %}
+        <form method="post"
+              action="{{ path('app_favoris_toggle', { id: chien.id }) }}"
+              class="form-favoris">
+            <input type="hidden" name="_token" value="{{ csrf_token('favori_' ~ chien.id) }}">
+            <button type="submit"
+                    class="card-favoris {{ estFavori ? 'is-favori' : '' }}"
+                    aria-label="{{ estFavori ? 'Retirer ' ~ chien.nom ~ ' des favoris' : 'Ajouter ' ~ chien.nom ~ ' aux favoris' }}"
+                    title="{{ estFavori ? 'Retirer des favoris' : 'Ajouter aux favoris' }}">
+                {{ estFavori ? '♥' : '♡' }}
+            </button>
+        </form>
+    {% else %}
+        <a href="{{ path('app_login') }}"
+           class="card-favoris"
+           aria-label="Connectez-vous pour ajouter {{ chien.nom }} aux favoris"
+           title="Connectez-vous pour ajouter aux favoris">
+            ♡
+        </a>
+    {% endif %}
 
-        <span class="card-favoris" aria-hidden="true">♡</span>
+    {# ==========================
+       Lien vers la fiche du chien
+    ========================== #}
 
-    </div>
+    <a href="{{ path('app_chien_detail', { id: chien.id }) }}"
+       class="card-chien-link"
+       aria-label="Découvrir la fiche de {{ chien.nom }}">
 
-    <div class="card-chien-content">
+        {# ==========================
+           Photographie du chien
+        ========================== #}
 
-        <h2>{{ chien.nom }}</h2>
+        <div class="card-chien-image">
 
-        <div class="card-chien-badges">
+            {% if chien.image %}
 
-            <span>{{ chien.race ?? 'Race inconnue' }}</span>
+                <img
+                    src="{{ asset('images/chiens/' ~ chien.image) }}"
+                    alt="Photo de {{ chien.nom }}"
+                    loading="lazy"
+                >
 
-            <span>{{ chien.sexe ?? 'Sexe inconnu' }}</span>
+            {% else %}
 
-            {% if chien.dateNaissance %}
+                <div class="card-image-vide">
+                    Photo à venir
+                </div>
 
-                {% set age = chien.dateNaissance.diff(date()) %}
+            {% endif %}
 
-                {% if age.y > 0 %}
-                    <span>{{ age.y }} an{{ age.y > 1 ? 's' : '' }}</span>
-                {% else %}
-                    <span>{{ age.m }} mois</span>
+        </div>
+
+        {# ==========================
+           Informations du chien
+        ========================== #}
+
+        <div class="card-chien-content">
+
+            <h2>{{ chien.nom }}</h2>
+
+            <div class="card-chien-badges">
+
+                {# Race #}
+
+                <span>
+                    {{ chien.race ?? 'Race inconnue' }}
+                </span>
+
+                {# Sexe #}
+
+                <span>
+                    {{ chien.sexe ?? 'Sexe inconnu' }}
+                </span>
+
+                {# Calcul automatique de l'âge #}
+
+                {% if chien.dateNaissance %}
+
+                    {% set age = chien.dateNaissance.diff(date()) %}
+
+                    {% if age.y > 0 %}
+
+                        <span>
+                            {{ age.y }} an{{ age.y > 1 ? 's' : '' }}
+                        </span>
+
+                    {% elseif age.m > 0 %}
+
+                        <span>
+                            {{ age.m }} mois
+                        </span>
+
+                    {% else %}
+
+                        <span>
+                            Moins d'un mois
+                        </span>
+
+                    {% endif %}
+
                 {% endif %}
 
-            {% endif %}
+            </div>
+
+            {# ==========================
+               Nom du refuge
+            ========================== #}
+
+            <p class="card-chien-refuge">
+                Galya - Refuge animalier
+            </p>
+
+            {# ==========================
+               Bas de la carte
+            ========================== #}
+
+            <div class="card-chien-footer">
+
+                {% if chien.adoptionUrgente %}
+
+                    <span class="badge-sos">
+                        SOS
+                    </span>
+
+                {% endif %}
+
+                <span class="card-fleche" aria-hidden="true">
+                    ›
+                </span>
+
+            </div>
 
         </div>
 
-        <p class="card-chien-refuge">
-            Galya - Refuge animalier
-        </p>
+    </a>
 
-        <div class="card-chien-footer">
+    {# ==========================
+       Bouton de demande d'adoption
+    ========================== #}
 
-            {% if chien.adoptionUrgente %}
-                <span class="badge-sos">SOS</span>
-            {% endif %}
+    {% if chien.disponible and chien.publie %}
 
-            <span class="card-fleche" aria-hidden="true">›</span>
+        <div class="card-chien-actions">
+
+            <a href="{{ path('app_demande_adoption', { id: chien.id }) }}"
+               class="btn-adopter"
+               aria-label="J'adopte {{ chien.nom }}">
+
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+
+                J'adopte
+
+            </a>
 
         </div>
 
-    </div>
+    {% endif %}
 
 </article>

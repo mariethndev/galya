@@ -1,0 +1,98 @@
+.refuge-page {
+    background-color: #fdf6f0;
+    padding: 3rem 1.5rem 4rem;
+    color: #2c2c2c;
+}
+
+.refuge-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.refuge-breadcrumb {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.refuge-breadcrumb a {
+    color: #666;
+    text-decoration: none;
+}
+
+.refuge-breadcrumb a:hover {
+    color: #f5761a;
+}
+
+.refuge-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.refuge-header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.75rem;
+}
+
+.refuge-lead {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #555;
+    line-height: 1.6;
+}
+
+.refuge-story {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    align-items: center;
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    border-top: 4px solid #f5761a;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2.5rem;
+}
+
+.refuge-story-image img {
+    width: 100%;
+    height: 100%;
+    max-height: 320px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.refuge-story-content h2 {
+    margin-bottom: 1rem;
+}
+
+.refuge-story-content p {
+    line-height: 1.7;
+    color: #444;
+    margin-bottom: 0.75rem;
+}
+
+.refuge-infos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.refuge-infos ul {
+    list-style: none;
+    padding: 0;
+    line-height: 1.9;
+    color: #444;
+}
+
+.refuge-cta {
+    text-align: center;
+}
+
+.refuge-cta p {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}

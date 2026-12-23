@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accès refusé (403) - Galya{% endblock %}
+
+{% block body %}
+<section class="error-page">
+    <div class="error-container">
+        <div class="error-card">
+            <span class="error-code">403</span>
+            <h1>Accès <span class="text-accent">refusé</span></h1>
+            <p>
+                Vous n'avez pas les droits nécessaires pour accéder à cette page.
+                Si vous êtes administrateur, pensez à vous connecter.
+            </p>
+            <div class="cta-buttons">
+                <a href="{{ path('app_accueil') }}" class="btn-secondary">Retour à l'accueil</a>
+                {% if not app.user %}
+                    <a href="{{ path('app_login') }}" class="btn-primary">Se connecter ›</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

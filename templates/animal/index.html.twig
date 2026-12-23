@@ -1,13 +1,33 @@
 {% extends 'base.html.twig' %}
 
-{% block title %} Refuge | Nos animaux {% endblock %}
+{% block title %}Nos animaux - Galya{% endblock %}
 
 {% block body %}
 
-<section class="hero">
-    <img src="../images/animaux.png" alt="">
-</section>
+    <section class="hero-animaux">
+        <img src="{{ asset('images/animaux.png') }}"
+             alt="Les soigneurs du refuge Galya promènent les chiens">
+    </section>
 
-<h1>Découvrez nos animaux</h1>
+    <section class="decouverte-animaux">
+        <h1>Découvrez <span>nos animaux</span></h1>
+        <p class="decouverte-description">
+            Ils attendent une famille pour la vie.
+            Et si c'était la vôtre ?
+        </p>
+        <div class="categories-animaux">
+            <a href="{{ path('app_chiens') }}" class="categorie-card">
+                <img src="{{ asset('images/chiens/luna.png') }}"
+                     alt="">
+                <div class="categorie-content">
+                    <h2>
+                        {{ nombreChiens }}
+                        chien{{ nombreChiens > 1 ? 's' : '' }}
+                    </h2>
 
+                    <span aria-hidden="true">›</span>
+                </div>
+            </a>
+        </div>
+    </section>
 {% endblock %}

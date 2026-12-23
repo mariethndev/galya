@@ -1,0 +1,318 @@
+/* ==========================
+   Page de connexion
+========================== */
+
+.login-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 70px 20px;
+    background-color: var(--background-beige);
+}
+
+/* ==========================
+   Conteneur principal
+========================== */
+
+.login-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    max-width: 1050px;
+    min-height: 580px;
+    background-color: var(--white);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.10);
+}
+
+/* ==========================
+   Photographie
+========================== */
+
+.login-image {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+}
+
+.login-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Dégradé sur la photographie */
+
+.login-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.80),
+        rgba(0, 0, 0, 0.10)
+    );
+}
+
+/* Texte sur la photographie */
+
+.login-image-content {
+    position: absolute;
+    bottom: 45px;
+    left: 40px;
+    right: 40px;
+    z-index: 1;
+    color: var(--white);
+}
+
+.login-image-content h2 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.login-image-content p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* ==========================
+   Partie formulaire
+========================== */
+
+.login-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 50px;
+    min-width: 0;
+}
+
+/* ==========================
+   En-tête du formulaire
+========================== */
+
+.login-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.login-logo {
+    display: block;
+    width: 90px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.login-header h1 {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--title-color);
+    margin-bottom: 10px;
+}
+
+.login-header p {
+    font-size: 15px;
+    color: var(--text-color);
+}
+
+/* ==========================
+   Formulaire
+========================== */
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.login-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.login-group label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--title-color);
+}
+
+.login-group input {
+    width: 100%;
+    padding: 15px 16px;
+    border: 1px solid #B0B0B0;
+    border-radius: 10px;
+    background-color: var(--white);
+    color: var(--title-color);
+    font-size: 16px;
+    font-family: inherit;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.login-group input::placeholder {
+    color: #757575;
+}
+
+.login-group input:focus {
+    outline: 2px solid var(--primary-dark);
+    outline-offset: 2px;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(255, 117, 31, 0.15);
+}
+
+/* ==========================
+   Bouton de connexion
+========================== */
+
+.login-button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--primary-color);
+    color: var(--title-color);
+    font-size: 17px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.login-button:hover {
+    background-color: var(--primary-dark);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.login-button:focus-visible {
+    outline: 3px solid var(--primary-dark);
+    outline-offset: 4px;
+}
+
+/* ==========================
+   Retour à l'accueil
+========================== */
+
+.login-return {
+    text-align: center;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-return:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* ==========================
+   Message d'erreur
+========================== */
+
+.login-error {
+    background-color: #FEE2E2;
+    border-left: 4px solid #DC2626;
+    color: #991B1B;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ==========================
+   Utilisateur connecté
+========================== */
+
+.login-connected {
+    background-color: #DCFCE7;
+    color: #166534;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.login-connected a {
+    display: block;
+    margin-top: 8px;
+    color: #166534;
+    font-weight: 700;
+}
+
+/* ==========================
+   Responsive tablette
+========================== */
+
+@media screen and (max-width: 900px) {
+
+    .login-content {
+        padding: 35px;
+    }
+
+    .login-image-content {
+        left: 25px;
+        right: 25px;
+    }
+
+    .login-image-content h2 {
+        font-size: 26px;
+    }
+}
+
+/* ==========================
+   Responsive mobile
+========================== */
+
+@media screen and (max-width: 768px) {
+
+    .login-section {
+        padding: 40px 20px;
+        min-height: auto;
+    }
+
+    .login-container {
+        flex-direction: column;
+        max-width: 500px;
+        min-height: auto;
+    }
+
+    .login-image {
+        flex: none;
+        height: 220px;
+    }
+
+    .login-image-content {
+        bottom: 25px;
+    }
+
+    .login-image-content h2 {
+        font-size: 24px;
+    }
+
+    .login-image-content p {
+        font-size: 15px;
+    }
+
+    .login-content {
+        padding: 30px 25px;
+    }
+
+    .login-logo {
+        width: 75px;
+    }
+
+    .login-header h1 {
+        font-size: 28px;
+    }
+}
